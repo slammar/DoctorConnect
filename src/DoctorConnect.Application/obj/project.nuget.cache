@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "CJJz4tQ4f0U=",
+  "success": true,
+  "projectFilePath": "D:\\DoctorConnect\\src\\DoctorConnect.Application\\DoctorConnect.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Ammar\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\Ammar\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.3\\microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

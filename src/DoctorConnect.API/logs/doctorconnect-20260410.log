@@ -1,0 +1,975 @@
+2026-04-10 08:48:41.099 +01:00 [FTL] DoctorConnect API terminated unexpectedly {"MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.InvalidOperationException: Cannot set default value '0' of type 'System.Int32' on property 'Status' of type 'DoctorConnect.Domain.Enums.AppointmentStatus' in entity type 'Appointment'.
+   at Microsoft.EntityFrameworkCore.RelationalPropertyExtensions.ConvertDefaultValue(IReadOnlyProperty property, Object value)
+   at Microsoft.EntityFrameworkCore.RelationalPropertyExtensions.SetDefaultValue(IMutableProperty property, Object value)
+   at Microsoft.EntityFrameworkCore.RelationalPropertyBuilderExtensions.HasDefaultValue(PropertyBuilder propertyBuilder, Object value)
+   at Microsoft.EntityFrameworkCore.RelationalPropertyBuilderExtensions.HasDefaultValue[TProperty](PropertyBuilder`1 propertyBuilder, Object value)
+   at DoctorConnect.Infrastructure.Data.Configurations.AppointmentConfiguration.Configure(EntityTypeBuilder`1 builder) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Data\Configurations\AppointmentConfiguration.cs:line 34
+   at Microsoft.EntityFrameworkCore.ModelBuilder.ApplyConfiguration[TEntity](IEntityTypeConfiguration`1 configuration)
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.MethodBase.Invoke(Object obj, Object[] parameters)
+   at Microsoft.EntityFrameworkCore.ModelBuilder.ApplyConfigurationsFromAssembly(Assembly assembly, Func`2 predicate)
+   at DoctorConnect.Infrastructure.Data.ApplicationDbContext.OnModelCreating(ModelBuilder modelBuilder) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Data\ApplicationDbContext.cs:line 41
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelCustomizer.Customize(ModelBuilder modelBuilder, DbContext context)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, IConventionSetBuilder conventionSetBuilder, ModelDependencies modelDependencies)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.MigrateAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\DoctorConnect\src\DoctorConnect.API\Program.cs:line 121
+2026-04-10 09:07:40.259 +01:00 [WRN] The foreign key property 'Appointment.PatientId1' was created in shadow state because a conflicting property with the simple name 'PatientId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core. {"EventId":{"Id":10625,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.ShadowForeignKeyPropertyCreated"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:07:59.418 +01:00 [FTL] DoctorConnect API terminated unexpectedly {"MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 0 - No connection could be made because the target machine actively refused it.)
+ ---> System.ComponentModel.Win32Exception (10061): No connection could be made because the target machine actively refused it.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.ExistsAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\DoctorConnect\src\DoctorConnect.API\Program.cs:line 121
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:10061,State:0,Class:20
+2026-04-10 09:18:45.603 +01:00 [WRN] The foreign key property 'Appointment.PatientId1' was created in shadow state because a conflicting property with the simple name 'PatientId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core. {"EventId":{"Id":10625,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.ShadowForeignKeyPropertyCreated"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.199 +01:00 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+SELECT 1 {"EventId":{"Id":20101,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandExecuted"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.243 +01:00 [INF] Executed DbCommand (25ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]'); {"EventId":{"Id":20101,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandExecuted"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.256 +01:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+SELECT 1 {"EventId":{"Id":20101,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandExecuted"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.262 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]'); {"EventId":{"Id":20101,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandExecuted"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.296 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId]; {"EventId":{"Id":20101,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandExecuted"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.486 +01:00 [INF] User profile is available. Using 'C:\Users\Ammar\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest. {"EventId":{"Id":63,"Name":"UsingProfileAsKeyRepositoryWithDPAPI"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.867 +01:00 [INF] Now listening on: https://localhost:26917 {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.871 +01:00 [INF] Now listening on: http://localhost:26918 {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.949 +01:00 [INF] Application started. Press Ctrl+C to shut down. {"SourceContext":"Microsoft.Hosting.Lifetime","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.959 +01:00 [INF] Hosting environment: Development {"SourceContext":"Microsoft.Hosting.Lifetime","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:47.981 +01:00 [INF] Content root path: D:\DoctorConnect\src\DoctorConnect.API {"SourceContext":"Microsoft.Hosting.Lifetime","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.063 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/ - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000001","RequestPath":"/","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.293 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/ - 301 0 null 241.548ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000001","RequestPath":"/","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.300 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/index.html - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000003","RequestPath":"/index.html","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.433 +01:00 [WRN] Unable to configure Browser Link script injection on the response. This may have been caused by the response's Content-Encoding: '["br"]'. Consider disabling response compression. {"EventId":{"Id":4,"Name":"ResponseCompressionDetected"},"SourceContext":"Microsoft.WebTools.BrowserLink.Net.BrowserLinkMiddleware","RequestId":"0HNKMR757VJMM:00000003","RequestPath":"/index.html","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.446 +01:00 [WRN] Unable to configure browser refresh script injection on the response. This may have been caused by the response's Content-Encoding: '["br"]'. Consider disabling response compression. {"EventId":{"Id":4,"Name":"ResponseCompressionDetected"},"SourceContext":"Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware","RequestId":"0HNKMR757VJMM:00000003","RequestPath":"/index.html","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.456 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/swagger-ui.css - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000005","RequestPath":"/swagger-ui.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.456 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/index.css - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000007","RequestPath":"/index.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.456 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/swagger-ui/custom.css - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.456 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/index.html - 200 null text/html;charset=utf-8 155.9562ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000003","RequestPath":"/index.html","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.477 +01:00 [INF] Sending file. Request path: '/index.css'. Physical path: 'N/A' {"EventId":{"Id":2,"Name":"FileServed"},"SourceContext":"Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware","RequestId":"0HNKMR757VJMM:00000007","RequestPath":"/index.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"26180b8be4b4430d","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.497 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/swagger-ui-bundle.js - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:0000000B","RequestPath":"/swagger-ui-bundle.js","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.524 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/swagger-ui-standalone-preset.js - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:0000000D","RequestPath":"/swagger-ui-standalone-preset.js","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.529 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/index.css - 200 null text/css 73.1823ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000007","RequestPath":"/index.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.528 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"aaf452eb9b554adb","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.539 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/index.js - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:0000000F","RequestPath":"/index.js","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.578 +01:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A' {"EventId":{"Id":2,"Name":"FileServed"},"SourceContext":"Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware","RequestId":"0HNKMR757VJMM:00000005","RequestPath":"/swagger-ui.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"39a073b7db454936","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.590 +01:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A' {"EventId":{"Id":2,"Name":"FileServed"},"SourceContext":"Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware","RequestId":"0HNKMR757VJMM:0000000D","RequestPath":"/swagger-ui-standalone-preset.js","ConnectionId":"0HNKMR757VJMM","CorrelationId":"53fe7ec0afaa47b4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.594 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/index.js - 200 null application/javascript;charset=utf-8 55.3791ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:0000000F","RequestPath":"/index.js","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.599 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/swagger-ui.css - 200 null text/css 143.0749ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000005","RequestPath":"/swagger-ui.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.601 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/swagger-ui-standalone-preset.js - 200 null text/javascript 77.6049ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:0000000D","RequestPath":"/swagger-ui-standalone-preset.js","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.673 +01:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A' {"EventId":{"Id":2,"Name":"FileServed"},"SourceContext":"Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware","RequestId":"0HNKMR757VJMM:0000000B","RequestPath":"/swagger-ui-bundle.js","ConnectionId":"0HNKMR757VJMM","CorrelationId":"ba2d3b60a6c64453","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:50.707 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/swagger-ui-bundle.js - 200 null text/javascript 210.7094ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:0000000B","RequestPath":"/swagger-ui-bundle.js","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:51.800 +01:00 [INF] Executing endpoint 'HTTP: GET /swagger-ui/custom.css' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"aaf452eb9b554adb","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:51.835 +01:00 [INF] Write content with HTTP Response ContentType of text/css {"EventId":{"Id":2,"Name":"WritingResultAsContent"},"SourceContext":"Microsoft.AspNetCore.Http.Result.ContentResult","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"aaf452eb9b554adb","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:51.866 +01:00 [INF] Executed endpoint 'HTTP: GET /swagger-ui/custom.css' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"aaf452eb9b554adb","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:51.878 +01:00 [INF] The response has been cached. {"EventId":{"Id":8,"Name":"ResponseCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","CorrelationId":"aaf452eb9b554adb","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:51.890 +01:00 [INF] HTTP GET /swagger-ui/custom.css → 200 in 1406ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: aaf452eb9b554adb {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:51.896 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/swagger-ui/custom.css - 200 null text/css 1440.3003ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000009","RequestPath":"/swagger-ui/custom.css","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:52.048 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/swagger/v1/swagger.json - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000011","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:52.094 +01:00 [INF] Request starting HTTP/2 GET https://localhost:26917/favicon-32x32.png - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000013","RequestPath":"/favicon-32x32.png","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:52.101 +01:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A' {"EventId":{"Id":2,"Name":"FileServed"},"SourceContext":"Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware","RequestId":"0HNKMR757VJMM:00000013","RequestPath":"/favicon-32x32.png","ConnectionId":"0HNKMR757VJMM","CorrelationId":"869fbb5e9ed24ac8","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:52.113 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/favicon-32x32.png - 200 628 image/png 18.4413ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000013","RequestPath":"/favicon-32x32.png","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:18:52.178 +01:00 [INF] Request finished HTTP/2 GET https://localhost:26917/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 130.2725ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMM:00000011","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNKMR757VJMM","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:06.651 +01:00 [INF] Request starting HTTP/2 POST https://localhost:26917/api/v1/Auth/register - application/json 229 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:06.662 +01:00 [INF] CORS policy execution failed. {"EventId":{"Id":5,"Name":"PolicyFailure"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:06.667 +01:00 [INF] Request origin https://localhost:26917 does not have permission to access the resource. {"EventId":{"Id":6,"Name":"OriginNotAllowed"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:06.682 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:06.714 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:07.355 +01:00 [ERR] Failed executing DbCommand (132ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:07.392 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:21:07.543 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 812.7499ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:07.551 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"e8ed5a3251ea4f83","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:07.646 +01:00 [INF] HTTP POST /api/v1/Auth/register → 200 in 984ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: e8ed5a3251ea4f83 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:21:07.711 +01:00 [ERR] HTTP 500 — POST /api/v1/Auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: e8ed5a3251ea4f83] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:21:07.757 +01:00 [INF] Request finished HTTP/2 POST https://localhost:26917/api/v1/Auth/register - 500 null application/json 1106.5669ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000001","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.295 +01:00 [INF] Request starting HTTP/2 POST https://localhost:26917/api/v1/Auth/register - application/json 215 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.320 +01:00 [INF] CORS policy execution failed. {"EventId":{"Id":5,"Name":"PolicyFailure"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.326 +01:00 [INF] Request origin https://localhost:26917 does not have permission to access the resource. {"EventId":{"Id":6,"Name":"OriginNotAllowed"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.335 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.341 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.454 +01:00 [ERR] Failed executing DbCommand (4ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.478 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:24:08.604 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 253.4878ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.610 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"4996c8b22a3d4d9c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.676 +01:00 [INF] HTTP POST /api/v1/Auth/register → 200 in 355ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: 4996c8b22a3d4d9c {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:08.769 +01:00 [ERR] HTTP 500 — POST /api/v1/Auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: 4996c8b22a3d4d9c] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:24:08.806 +01:00 [INF] Request finished HTTP/2 POST https://localhost:26917/api/v1/Auth/register - 500 null application/json 511.5123ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000003","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:33.992 +01:00 [INF] Request starting HTTP/2 POST https://localhost:26917/api/v1/Auth/register - application/json 215 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.000 +01:00 [INF] CORS policy execution failed. {"EventId":{"Id":5,"Name":"PolicyFailure"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.005 +01:00 [INF] Request origin https://localhost:26917 does not have permission to access the resource. {"EventId":{"Id":6,"Name":"OriginNotAllowed"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.017 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.023 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.040 +01:00 [ERR] Failed executing DbCommand (4ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.051 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:24:34.163 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 132.1748ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.169 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"cde75f6ac8094420","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.224 +01:00 [INF] HTTP POST /api/v1/Auth/register → 200 in 223ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: cde75f6ac8094420 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:34.316 +01:00 [ERR] HTTP 500 — POST /api/v1/Auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: cde75f6ac8094420] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:24:34.332 +01:00 [INF] Request finished HTTP/2 POST https://localhost:26917/api/v1/Auth/register - 500 null application/json 340.758ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000005","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:35.922 +01:00 [INF] Request starting HTTP/2 POST https://localhost:26917/api/v1/Auth/register - application/json 215 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:35.949 +01:00 [INF] CORS policy execution failed. {"EventId":{"Id":5,"Name":"PolicyFailure"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:35.959 +01:00 [INF] Request origin https://localhost:26917 does not have permission to access the resource. {"EventId":{"Id":6,"Name":"OriginNotAllowed"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:35.971 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:35.982 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:35.996 +01:00 [ERR] Failed executing DbCommand (5ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:36.014 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:24:36.120 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 129.7435ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:36.126 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"063fcf6180ff49c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:36.187 +01:00 [INF] HTTP POST /api/v1/Auth/register → 200 in 238ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: 063fcf6180ff49c4 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:24:36.253 +01:00 [ERR] HTTP 500 — POST /api/v1/Auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: 063fcf6180ff49c4] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:24:36.280 +01:00 [INF] Request finished HTTP/2 POST https://localhost:26917/api/v1/Auth/register - 500 null application/json 357.6356ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000007","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.080 +01:00 [INF] Request starting HTTP/2 POST https://localhost:26917/api/v1/Auth/register - application/json 215 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.112 +01:00 [INF] CORS policy execution failed. {"EventId":{"Id":5,"Name":"PolicyFailure"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.116 +01:00 [INF] Request origin https://localhost:26917 does not have permission to access the resource. {"EventId":{"Id":6,"Name":"OriginNotAllowed"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.125 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.130 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.162 +01:00 [ERR] Failed executing DbCommand (4ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.173 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:26:26.290 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 134.6581ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.299 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"681d47ea81b94c01","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.371 +01:00 [INF] HTTP POST /api/v1/Auth/register → 200 in 259ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: 681d47ea81b94c01 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:26.440 +01:00 [ERR] HTTP 500 — POST /api/v1/Auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: 681d47ea81b94c01] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:26:26.460 +01:00 [INF] Request finished HTTP/2 POST https://localhost:26917/api/v1/Auth/register - 500 null application/json 380.7665ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:00000009","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.390 +01:00 [INF] Request starting HTTP/2 POST https://localhost:26917/api/v1/Auth/register - application/json 215 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.398 +01:00 [INF] CORS policy execution failed. {"EventId":{"Id":5,"Name":"PolicyFailure"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.408 +01:00 [INF] Request origin https://localhost:26917 does not have permission to access the resource. {"EventId":{"Id":6,"Name":"OriginNotAllowed"},"SourceContext":"Microsoft.AspNetCore.Cors.Infrastructure.CorsService","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.416 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.426 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.443 +01:00 [ERR] Failed executing DbCommand (4ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.454 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:26:27.553 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 116.7308ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.558 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","CorrelationId":"97ad22e6eff94128","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.624 +01:00 [INF] HTTP POST /api/v1/Auth/register → 200 in 225ms | IP: ::1 | UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 | Size: -B | CorrelationId: 97ad22e6eff94128 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:26:27.683 +01:00 [ERR] HTTP 500 — POST /api/v1/Auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: 97ad22e6eff94128] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:df271ab4-fcdb-4961-8294-d218f9c75929
+Error Number:208,State:1,Class:16
+2026-04-10 09:26:27.695 +01:00 [INF] Request finished HTTP/2 POST https://localhost:26917/api/v1/Auth/register - 500 null application/json 306.1761ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMN:0000000B","RequestPath":"/api/v1/Auth/register","ConnectionId":"0HNKMR757VJMN","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:45:51.586 +01:00 [INF] Request starting HTTP/1.1 GET https://localhost:26917/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMO:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMO","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:45:51.617 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMO:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMO","CorrelationId":"c215a5d4f74148bd","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:45:51.628 +01:00 [INF] The response could not be cached for this request. {"EventId":{"Id":9,"Name":"ResponseNotCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMO:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMO","CorrelationId":"c215a5d4f74148bd","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:45:51.635 +01:00 [WRN] HTTP GET /api/v1/specialties → 404 in 26ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: c215a5d4f74148bd {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMO:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMO","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:45:51.649 +01:00 [INF] Request finished HTTP/1.1 GET https://localhost:26917/api/v1/specialties - 404 0 null 69.2239ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMO:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMO","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:45:51.662 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:26917/api/v1/specialties, Response status code: 404 {"EventId":{"Id":16},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMO:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMO","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:46:04.327 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:26918/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMP:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMP","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:46:04.340 +01:00 [INF] HTTP GET /api/v1/specialties → 307 in 7ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: c0462f989570499d {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMP:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMP","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:46:04.345 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:26918/api/v1/specialties - 307 0 null 17.7416ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMP:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMP","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:46:12.883 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:26918/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMQ:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMQ","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:46:12.897 +01:00 [INF] HTTP GET /api/v1/specialties → 307 in 0ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: 67a76a6d83354b11 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMQ:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMQ","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:46:12.903 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:26918/api/v1/specialties - 307 0 null 20.4375ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMQ:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMQ","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:17.681 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:26918/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMR:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMR","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:17.707 +01:00 [INF] HTTP GET /api/v1/specialties → 307 in 0ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: 3bf0a6bf08a94b42 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMR:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMR","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:17.712 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:26918/api/v1/specialties - 307 0 null 31.1077ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMR:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMR","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:25.279 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:26918/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMS:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMS","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:25.333 +01:00 [INF] HTTP GET /api/v1/specialties → 307 in 0ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: 2f68a043ccaf4681 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMS:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMS","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:25.341 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:26918/api/v1/specialties - 307 0 null 62.0822ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMS:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMS","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:43.332 +01:00 [INF] Request starting HTTP/1.1 GET https://localhost:26917/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMT:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMT","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:43.345 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMT:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMT","CorrelationId":"80a8baee87df414a","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:43.353 +01:00 [INF] The response could not be cached for this request. {"EventId":{"Id":9,"Name":"ResponseNotCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMT:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMT","CorrelationId":"80a8baee87df414a","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:43.359 +01:00 [WRN] HTTP GET /api/v1/specialties → 404 in 16ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: 80a8baee87df414a {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMT:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMT","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:43.363 +01:00 [INF] Request finished HTTP/1.1 GET https://localhost:26917/api/v1/specialties - 404 0 null 31.0799ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMT:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMT","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:43.391 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:26917/api/v1/specialties, Response status code: 404 {"EventId":{"Id":16},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMT:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMT","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:53.774 +01:00 [INF] Request starting HTTP/1.1 GET https://localhost:26917/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMU:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMU","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:53.780 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMU:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMU","CorrelationId":"fc6209473cc74e3c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:53.786 +01:00 [INF] The response could not be cached for this request. {"EventId":{"Id":9,"Name":"ResponseNotCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMU:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMU","CorrelationId":"fc6209473cc74e3c","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:53.795 +01:00 [WRN] HTTP GET /api/v1/specialties → 404 in 13ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: fc6209473cc74e3c {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMU:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMU","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:53.804 +01:00 [INF] Request finished HTTP/1.1 GET https://localhost:26917/api/v1/specialties - 404 0 null 32.2862ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMU:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMU","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:55:53.824 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:26917/api/v1/specialties, Response status code: 404 {"EventId":{"Id":16},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMU:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMU","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:03.690 +01:00 [INF] Request starting HTTP/1.1 GET https://localhost:26917/api/v1/specialties - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMV:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMV","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:03.697 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMV:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMV","CorrelationId":"f00475ebda074956","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:03.704 +01:00 [INF] The response could not be cached for this request. {"EventId":{"Id":9,"Name":"ResponseNotCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJMV:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMV","CorrelationId":"f00475ebda074956","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:03.709 +01:00 [WRN] HTTP GET /api/v1/specialties → 404 in 11ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: f00475ebda074956 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJMV:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMV","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:03.713 +01:00 [INF] Request finished HTTP/1.1 GET https://localhost:26917/api/v1/specialties - 404 0 null 22.9733ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMV:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMV","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:03.720 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:26917/api/v1/specialties, Response status code: 404 {"EventId":{"Id":16},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJMV:00000001","RequestPath":"/api/v1/specialties","ConnectionId":"0HNKMR757VJMV","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:16.220 +01:00 [INF] Request starting HTTP/1.1 GET https://localhost:26917/api/v1/doctors?page=1&pageSize=12 - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN0:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN0","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:16.246 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJN0:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN0","CorrelationId":"d7328eed733e4f3e","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:16.252 +01:00 [INF] The response could not be cached for this request. {"EventId":{"Id":9,"Name":"ResponseNotCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJN0:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN0","CorrelationId":"d7328eed733e4f3e","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:16.258 +01:00 [WRN] HTTP GET /api/v1/doctors → 404 in 30ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: d7328eed733e4f3e {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJN0:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN0","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:16.262 +01:00 [INF] Request finished HTTP/1.1 GET https://localhost:26917/api/v1/doctors?page=1&pageSize=12 - 404 0 null 42.5335ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN0:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN0","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:16.268 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:26917/api/v1/doctors, Response status code: 404 {"EventId":{"Id":16},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN0:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN0","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:20.472 +01:00 [INF] Request starting HTTP/1.1 GET https://localhost:26917/api/v1/doctors?page=1&pageSize=12 - null null {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN1:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN1","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:20.481 +01:00 [INF] No cached response available for this request. {"EventId":{"Id":7,"Name":"NoResponseServed"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJN1:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN1","CorrelationId":"510f0b9d25c74536","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:20.486 +01:00 [INF] The response could not be cached for this request. {"EventId":{"Id":9,"Name":"ResponseNotCached"},"SourceContext":"Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware","RequestId":"0HNKMR757VJN1:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN1","CorrelationId":"510f0b9d25c74536","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:20.490 +01:00 [WRN] HTTP GET /api/v1/doctors → 404 in 9ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: 510f0b9d25c74536 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJN1:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN1","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:20.495 +01:00 [INF] Request finished HTTP/1.1 GET https://localhost:26917/api/v1/doctors?page=1&pageSize=12 - 404 0 null 23.1621ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN1:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN1","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:20.501 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:26917/api/v1/doctors, Response status code: 404 {"EventId":{"Id":16},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN1:00000001","RequestPath":"/api/v1/doctors","ConnectionId":"0HNKMR757VJN1","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:30.655 +01:00 [INF] Request starting HTTP/1.1 POST https://localhost:26917/api/v1/auth/register - application/json 124 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:30.664 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","CorrelationId":"b8aeb325cc8a47e9","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:30.672 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","CorrelationId":"b8aeb325cc8a47e9","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:31.009 +01:00 [ERR] Failed executing DbCommand (41ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","CorrelationId":"b8aeb325cc8a47e9","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:31.021 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:de5e9c06-bad7-4d7b-af38-9f3b8f4d4d3f
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","CorrelationId":"b8aeb325cc8a47e9","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:de5e9c06-bad7-4d7b-af38-9f3b8f4d4d3f
+Error Number:208,State:1,Class:16
+2026-04-10 09:56:31.165 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 487.1018ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","CorrelationId":"b8aeb325cc8a47e9","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:31.171 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","CorrelationId":"b8aeb325cc8a47e9","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:31.242 +01:00 [INF] HTTP POST /api/v1/auth/register → 200 in 581ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: b8aeb325cc8a47e9 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:56:31.307 +01:00 [ERR] HTTP 500 — POST /api/v1/auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: b8aeb325cc8a47e9] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:de5e9c06-bad7-4d7b-af38-9f3b8f4d4d3f
+Error Number:208,State:1,Class:16
+2026-04-10 09:56:31.326 +01:00 [INF] Request finished HTTP/1.1 POST https://localhost:26917/api/v1/auth/register - 500 null application/json 671.6602ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN2:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN2","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.296 +01:00 [INF] Request starting HTTP/1.1 POST https://localhost:26917/api/v1/auth/register - application/json 124 {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.334 +01:00 [INF] Executing endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","CorrelationId":"20d4e3f0463448c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.340 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller DoctorConnect.API.Controllers.AuthController (DoctorConnect.API). {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","CorrelationId":"20d4e3f0463448c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.420 +01:00 [ERR] Failed executing DbCommand (3ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='60']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[IsDeleted] = CAST(0 AS bit) AND LOWER([u].[Email]) = @__ToLower_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END {"EventId":{"Id":20102,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandError"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","CorrelationId":"20d4e3f0463448c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.431 +01:00 [ERR] An exception occurred while iterating over the results of a query for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:e788a0ad-07b0-436c-ab11-7ef2a115cc4b
+Error Number:208,State:1,Class:16 {"EventId":{"Id":10100,"Name":"Microsoft.EntityFrameworkCore.Query.QueryIterationFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Query","ActionId":"71d13061-f5ee-4126-a73e-a10e0c8b3c8f","ActionName":"DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","CorrelationId":"20d4e3f0463448c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:e788a0ad-07b0-436c-ab11-7ef2a115cc4b
+Error Number:208,State:1,Class:16
+2026-04-10 09:57:49.524 +01:00 [INF] Executed action DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API) in 175.6369ms {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","CorrelationId":"20d4e3f0463448c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.533 +01:00 [INF] Executed endpoint 'DoctorConnect.API.Controllers.AuthController.Register (DoctorConnect.API)' {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","CorrelationId":"20d4e3f0463448c4","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.584 +01:00 [INF] HTTP POST /api/v1/auth/register → 200 in 250ms | IP: ::1 | UA: curl/8.18.0 | Size: -B | CorrelationId: 20d4e3f0463448c4 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+2026-04-10 09:57:49.630 +01:00 [ERR] HTTP 500 — POST /api/v1/auth/register — INTERNAL_ERROR: Invalid object name 'Users'. [User: anonymous] [CorrelationId: 20d4e3f0463448c4] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Users'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DoctorConnect.Infrastructure.Repositories.UserRepository.IsEmailTakenAsync(String email, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Infrastructure\Repositories\UserRepository.cs:line 18
+   at DoctorConnect.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.Application\Services\AuthService.cs:line 58
+   at DoctorConnect.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in D:\DoctorConnect\src\DoctorConnect.API\Controllers\AuthController.cs:line 44
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+ClientConnectionId:e788a0ad-07b0-436c-ab11-7ef2a115cc4b
+Error Number:208,State:1,Class:16
+2026-04-10 09:57:49.647 +01:00 [INF] Request finished HTTP/1.1 POST https://localhost:26917/api/v1/auth/register - 500 null application/json 350.9376ms {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNKMR757VJN3:00000001","RequestPath":"/api/v1/auth/register","ConnectionId":"0HNKMR757VJN3","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Development"}

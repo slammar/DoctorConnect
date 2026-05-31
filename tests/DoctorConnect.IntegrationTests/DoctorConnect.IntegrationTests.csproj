@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <CollectCoverage>true</CollectCoverage>
+    <CoverletOutputFormat>cobertura</CoverletOutputFormat>
+    <CoverletOutput>./coverage/</CoverletOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk"                     Version="17.9.0" />
+    <PackageReference Include="xunit"                                       Version="2.8.1" />
+    <PackageReference Include="xunit.runner.visualstudio"                   Version="2.8.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector"                          Version="6.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="FluentAssertions"                            Version="6.12.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing"            Version="8.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory"      Version="8.0.13" />
+    <!-- Use real SQL Server in CI via service containers; InMemory for local dev -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer"     Version="8.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DoctorConnect.API\DoctorConnect.API.csproj" />
+    <ProjectReference Include="..\..\src\DoctorConnect.Application\DoctorConnect.Application.csproj" />
+    <ProjectReference Include="..\..\src\DoctorConnect.Domain\DoctorConnect.Domain.csproj" />
+    <ProjectReference Include="..\..\src\DoctorConnect.Infrastructure\DoctorConnect.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <!-- Copy appsettings so WebApplicationFactory can find them -->
+  <ItemGroup>
+    <None Update="appsettings.Testing.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

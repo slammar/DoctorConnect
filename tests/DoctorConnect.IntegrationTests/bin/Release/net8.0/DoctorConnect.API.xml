@@ -1,0 +1,928 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DoctorConnect.API</name>
+    </assembly>
+    <members>
+        <member name="T:DoctorConnect.API.Auth.JwtService">
+            <summary>
+            Generates and validates JWT access tokens; issues opaque refresh tokens.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.API.Auth.JwtSettings.AbsoluteSessionExpiryDays">
+            <summary>
+            Hard ceiling on session lifetime regardless of refresh activity.
+            After this many days from first login the refresh token is refused
+            and the user must authenticate again from scratch.
+            Default: 30 days.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminAuditController.Search(DoctorConnect.Application.DTOs.Admin.AuditLogQuery,System.Threading.CancellationToken)">
+            <summary>Search audit logs with optional filters.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminAuditController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get a single audit log entry by ID.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminAuditController.GetEntityHistory(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Get full change history for a specific entity.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminConfigController.GetAll(System.Threading.CancellationToken)">
+            <summary>Returns all system settings grouped by category.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminConfigController.Get(System.String,System.Threading.CancellationToken)">
+            <summary>Returns the raw value for a single setting key.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminConfigController.BulkUpdate(System.Collections.Generic.List{DoctorConnect.Application.DTOs.Admin.BulkSettingUpdate},System.Threading.CancellationToken)">
+            <summary>Bulk-update multiple settings in a single request.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminController.GetPendingDoctors(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>Returns a paginated list of doctors awaiting verification.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminController.VerifyDoctor(System.Guid,DoctorConnect.Application.DTOs.Admin.VerifyDoctorRequest,System.Threading.CancellationToken)">
+            <summary>Approve or reject a doctor account.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminController.SearchPatients(System.String,System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>Search patients — admin only.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminController.GetPendingReviews(DoctorConnect.Application.DTOs.Reviews.GetPendingReviewsQuery,System.Threading.CancellationToken)">
+            <summary>Returns reviews pending moderation.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminController.ModerateReview(System.Guid,DoctorConnect.Application.DTOs.Reviews.ModerateReviewRequest,System.Threading.CancellationToken)">
+            <summary>Approve or reject a review.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminReportsController.AppointmentsCsv(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Threading.CancellationToken)">
+            <summary>Export appointments as CSV for a date range.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminReportsController.UsersCsv(System.String,System.Threading.CancellationToken)">
+            <summary>Export users as CSV.</summary>
+        </member>
+        <member name="T:DoctorConnect.API.Controllers.AdminSpecialtiesController">
+            <summary>
+            Admin — specialty catalogue management.
+            All endpoints require Role = Admin.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminSpecialtiesController.GetAll(System.Boolean,System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>List all specialties (admin)</summary>
+            <remarks>
+            Returns a paginated list of all specialties including inactive ones.
+            Set <c>includeInactive=false</c> to mirror the public catalogue.
+            Each item includes a <c>doctorCount</c> — number of doctors in that specialty.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminSpecialtiesController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get one specialty (admin)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminSpecialtiesController.Create(DoctorConnect.Application.DTOs.Specialties.CreateSpecialtyRequest,System.Threading.CancellationToken)">
+            <summary>Create specialty</summary>
+            <remarks>
+            Creates a new medical specialty.
+            `code` must be unique, uppercase, and contain only letters, digits, or underscores.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminSpecialtiesController.Update(System.Guid,DoctorConnect.Application.DTOs.Specialties.UpdateSpecialtyRequest,System.Threading.CancellationToken)">
+            <summary>Update specialty</summary>
+            <remarks>
+            Partial update — only non-null fields are applied.
+            `code` is immutable after creation.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminSpecialtiesController.ToggleActive(System.Guid,System.Threading.CancellationToken)">
+            <summary>Toggle active status</summary>
+            <remarks>
+            Flips `isActive` on the specialty.
+            Deactivated specialties are hidden from the public search filter and doctor registration.
+            Existing doctors registered under the specialty are not affected.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminSpecialtiesController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary>Delete specialty</summary>
+            <remarks>
+            Soft-deletes the specialty.
+            Fails with **422** if verified doctors are still registered under it —
+            reassign or deactivate them first.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminStatsController.GetDashboard(System.Threading.CancellationToken)">
+            <summary>Returns full admin dashboard statistics (cached 10 min).</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminStatsController.GetAppointmentsOverTime(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.String,System.Threading.CancellationToken)">
+            <summary>Returns appointment counts over time.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminStatsController.GetRevenueOverTime(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Threading.CancellationToken)">
+            <summary>Returns revenue totals over time.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminStatsController.GetSpecialtyStats(System.Threading.CancellationToken)">
+            <summary>Returns appointment and fee stats grouped by specialty.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminUsersController.Search(DoctorConnect.Application.DTOs.Admin.UserSearchQuery,System.Threading.CancellationToken)">
+            <summary>Search and list all users with optional filters.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminUsersController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get a single user by ID.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminUsersController.Activate(System.Guid,System.Threading.CancellationToken)">
+            <summary>Activate a user account.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminUsersController.Deactivate(System.Guid,DoctorConnect.Application.DTOs.Admin.DeactivateUserRequest,System.Threading.CancellationToken)">
+            <summary>Deactivate a user account with a reason.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminUsersController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary>Soft-delete a user account with PII anonymization.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AdminUsersController.ResetPassword(System.Guid,System.Threading.CancellationToken)">
+            <summary>Reset a user's password to a server-generated temporary password.</summary>
+        </member>
+        <member name="T:DoctorConnect.API.Controllers.AppointmentsController">
+            <summary>
+            Manages medical appointments between patients and doctors.
+            </summary>
+            <remarks>
+            ## Workflow
+            ```
+            Patient books (POST /)  →  Doctor confirms (PATCH /{id}/confirm)
+              →  Appointment occurs  →  Doctor completes (PATCH /{id}/complete)
+            ```
+            Either party can cancel (PATCH /{id}/cancel) up to 2 hours before the scheduled time.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.Create(DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest,System.Threading.CancellationToken)">
+             <summary>Book a new appointment</summary>
+             <remarks>
+             Books a consultation slot with a doctor.
+            
+             **Business rules enforced:**
+             - Appointment must be ≥ 30 minutes in the future
+             - Time slot must fall within the doctor's declared availability
+             - No overlapping appointments for the same doctor (concurrent-safe via rowversion)
+            
+             **Sample request:**
+             ```json
+             {
+               "doctorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+               "scheduledAt": "2026-04-20T09:00:00Z",
+               "reason": "Consultation de suivi — douleurs thoraciques légères",
+               "isFirstVisit": false,
+               "isVirtual": false
+             }
+             ```
+             </remarks>
+             <param name="request">Appointment details</param>
+             <param name="cancellationToken">Cancellation token</param>
+             <returns>The created appointment with full details</returns>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get appointment details</summary>
+            <remarks>
+            Returns full appointment details including patient and doctor info.
+            Access is restricted to the **patient** or **doctor** of this specific appointment.
+            </remarks>
+            <param name="id">The appointment's unique identifier</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.GetMyAppointments(DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+             <summary>Get my appointments (paginated)</summary>
+             <remarks>
+             Returns the authenticated patient's appointment history, most recent first.
+            
+             **Pagination headers returned:**
+             - `X-Total-Count` — total number of matching appointments
+             - `X-Total-Pages` — total pages for the given `pageSize`
+            
+             **Usage in Angular:**
+             ```typescript
+             this.http.get&lt;AppointmentSummaryDto[]&gt;('/api/v1/appointments/my', {
+               observe: 'response',
+               params: { page: 1, pageSize: 10, status: 'Confirmed' }
+             }).subscribe(response => {
+               const total = response.headers.get('X-Total-Count');
+             });
+             ```
+             </remarks>
+             <param name="query">Pagination and filter parameters</param>
+             <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.GetDoctorSchedule(System.Guid,System.Nullable{System.DateTime},System.Threading.CancellationToken)">
+            <summary>Get a doctor's daily schedule</summary>
+            <remarks>
+            Returns all non-cancelled appointments for the given doctor on the specified date.
+            Results are ordered by start time.
+            Requires **Doctor**, **Admin**, or **Staff** role.
+            </remarks>
+            <param name="doctorId">The doctor's unique identifier</param>
+            <param name="date">Calendar date (defaults to today UTC if omitted)</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.Update(System.Guid,DoctorConnect.Application.DTOs.Appointments.UpdateAppointmentRequest,System.Threading.CancellationToken)">
+             <summary>Update a pending or confirmed appointment</summary>
+             <remarks>
+             Allows the patient or doctor to reschedule or update details.
+            
+             - Rescheduling (changing `scheduledAt`) sets status to **Rescheduled** and re-validates availability.
+             - Completed and cancelled appointments cannot be updated.
+             - Returns `409 Conflict` if the new time slot is already taken.
+             </remarks>
+             <param name="id">Appointment ID</param>
+             <param name="request">Fields to update (all optional — send only what changes)</param>
+             <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.Confirm(System.Guid,System.Threading.CancellationToken)">
+            <summary>Confirm a pending appointment</summary>
+            <remarks>
+            Only the **assigned doctor** can confirm.
+            Transitions status from `Pending` → `Confirmed`.
+            The patient will receive a confirmation notification.
+            </remarks>
+            <param name="id">Appointment ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.Cancel(System.Guid,DoctorConnect.Application.DTOs.Appointments.CancelAppointmentRequest,System.Threading.CancellationToken)">
+             <summary>Cancel an appointment</summary>
+             <remarks>
+             Either the **patient** or the **assigned doctor** can cancel.
+            
+             **Cancellation rules:**
+             - Cannot cancel less than **2 hours** before the scheduled time.
+             - Cannot cancel a completed appointment.
+             - Reason is mandatory (min 10 characters).
+            
+             **Sample request:**
+             ```json
+             { "reason": "Indisponibilité imprévue — urgence familiale" }
+             ```
+             </remarks>
+             <param name="id">Appointment ID</param>
+             <param name="request">Cancellation reason</param>
+             <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.Complete(System.Guid,System.String,System.Threading.CancellationToken)">
+            <summary>Mark an appointment as completed</summary>
+            <remarks>
+            Only the **assigned doctor** can mark as completed.
+            Appointment must be in `Confirmed` status.
+            The doctor can optionally add post-consultation notes.
+            </remarks>
+            <param name="id">Appointment ID</param>
+            <param name="notes">Optional post-consultation notes (visible only to doctor)</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.CancelDelete(System.Guid,DoctorConnect.Application.DTOs.Appointments.CancelAppointmentRequest,System.Threading.CancellationToken)">
+            <summary>Cancel an appointment</summary>
+            <remarks>Spec-compliant DELETE route. Requires a cancellation reason in the request body.</remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.ConfirmPost(System.Guid,System.Threading.CancellationToken)">
+            <summary>Confirm a pending appointment (POST verb, spec-compliant)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.CompletePost(System.Guid,System.String,System.Threading.CancellationToken)">
+            <summary>Mark an appointment as completed (POST verb, spec-compliant)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.Reschedule(System.Guid,DoctorConnect.Application.DTOs.Appointments.RescheduleAppointmentRequest,System.Threading.CancellationToken)">
+            <summary>Reschedule an appointment to a new date/time</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.GetPatientAppointments(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+            <summary>Get all appointments for a patient (by patient UserId)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AppointmentsController.GetDoctorAppointments(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+            <summary>Get all appointments for a doctor (by Doctor entity ID)</summary>
+        </member>
+        <member name="T:DoctorConnect.API.Controllers.AuthController">
+            <summary>
+            Handles registration, login, token refresh, password reset via OTP, and logout.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.RegisterDoctor(DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest,System.Threading.CancellationToken)">
+             <summary>Register a new Doctor account.</summary>
+             <remarks>
+             Creates a Doctor account with <c>IsVerified = false</c> and <c>IsAvailable = false</c>.
+             An admin must verify the account before the doctor appears in search results.
+            
+             Required: Email (unique), LicenseNumber (unique), SpecialtyId, ClinicName, City, Password.
+             Optional: PhoneNumber (Tunisian format +216XXXXXXXX), Biography.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.RegisterPatient(DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest,System.Threading.CancellationToken)">
+             <summary>Register a new Patient account.</summary>
+             <remarks>
+             At least one of <c>Email</c> or <c>PhoneNumber</c> must be provided.
+             Patients may register with phone number only (no email required).
+            
+             PhoneNumber must be Tunisian format: +216XXXXXXXX.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.Register(DoctorConnect.Application.DTOs.Auth.RegisterRequest,System.Threading.CancellationToken)">
+            <summary>Register a new Patient or Doctor account (legacy endpoint).</summary>
+            <remarks>Prefer <c>POST /register/doctor</c> or <c>POST /register/patient</c>.</remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.Login(DoctorConnect.Application.DTOs.Auth.LoginRequest,System.Threading.CancellationToken)">
+            <summary>Authenticate with email and password; returns an access + refresh token pair.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.RefreshToken(DoctorConnect.Application.DTOs.Auth.RefreshTokenRequest,System.Threading.CancellationToken)">
+            <summary>Issue a new token pair using a valid refresh token (rotates the refresh token).</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.ForgotPassword(DoctorConnect.Application.DTOs.Auth.ForgotPasswordRequest,System.Threading.CancellationToken)">
+            <summary>Send a 6-digit OTP via SMS to the registered phone number.</summary>
+            <remarks>
+            Always returns 200 — the response never reveals whether the phone number is registered.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.ResetPassword(DoctorConnect.Application.DTOs.Auth.ResetPasswordRequest,System.Threading.CancellationToken)">
+            <summary>Verify the OTP and set a new password; invalidates all existing sessions.</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.SendVerification(System.Threading.CancellationToken)">
+            <summary>Send a verification OTP to the authenticated user's phone number.</summary>
+            <remarks>
+            Sends a 6-digit OTP via SMS to the user's registered phone number.
+            Always returns 200 — enforces a 60-second cooldown silently.
+            Requires the user to be authenticated.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.VerifyPhone(DoctorConnect.Application.DTOs.Auth.VerifyPhoneRequest,System.Threading.CancellationToken)">
+             <summary>Verify the account using the OTP received by SMS.</summary>
+             <remarks>
+             Validates the 6-digit OTP and marks the account as verified.
+             Returns a **fresh token pair** — the client must replace the stored tokens immediately.
+            
+             **Sample request:**
+             ```json
+             { "otp": "482917" }
+             ```
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.ChangePassword(DoctorConnect.Application.DTOs.Auth.ChangePasswordRequest,System.Threading.CancellationToken)">
+            <summary>Change password for the authenticated user.</summary>
+            <remarks>Invalidates all active sessions after a successful change.</remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.VerifyEmail(System.String)">
+            <summary>Verify email address via token.</summary>
+            <remarks>
+            This platform uses phone (SMS OTP) verification — use <c>POST /send-verification</c>
+            and <c>POST /verify-phone</c> for the full verification flow.
+            This endpoint accepts a <c>?token=</c> query parameter for email-link compatibility.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.AuthController.Logout(System.Threading.CancellationToken)">
+            <summary>Revoke the current user's refresh token (logout).</summary>
+            <remarks>The access token expires naturally; clients should discard it immediately.</remarks>
+        </member>
+        <member name="T:DoctorConnect.API.Controllers.DoctorsController">
+            <summary>
+            Doctor directory — public browsing, profile management, and doctor-specific operations.
+            </summary>
+            <remarks>
+            Public endpoints (no auth required): Search, GetById.
+            Authenticated endpoints require Role = Doctor and profile ownership.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.Search(DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery,System.Threading.CancellationToken)">
+             <summary>Search doctors</summary>
+             <remarks>
+             Returns a paginated list of verified, available doctors.
+            
+             **Filters:**
+             - `specialtyId` — specialty UUID (takes precedence over `specialty`)
+             - `specialty` — specialty name in French, Arabic, or code (e.g. `Cardiologie`, `CARDIO`)
+             - `city` — exact city match (case/accent-insensitive)
+             - `name` — doctor or clinic name partial match
+             - `date` — ISO 8601 date; returns only doctors with availability on that weekday
+             - `minRating` — minimum average rating 0–5
+            
+             **Sort (`sortBy`):**
+             - `Rating` (default) — highest rating first
+             - `Distance` — nearest first; requires `latitude` + `longitude`
+             - `Fee` — lowest consultation fee first
+            
+             **Distance (`distanceKm`):**
+             Provide `latitude` and `longitude` to get a `distanceKm` field on each result
+             and enable `sortBy=Distance`.
+            
+             **Pagination:**
+             - Use `limit` (alias for `pageSize`) to match the `?limit=N` convention.
+             - `X-Total-Count` and `X-Total-Pages` headers are always returned.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetById(System.Guid,System.Threading.CancellationToken)">
+             <summary>Get doctor profile</summary>
+             <remarks>
+             Returns the full doctor profile including specialty, weekly availability,
+             today's available time slots (computed fresh), clinic info, and rating.
+            
+             **`todayAvailableSlots`** — reflects already-booked and blocked ranges for today
+             (UTC date). Empty if the doctor has no working hours today.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetMyProfile(System.Threading.CancellationToken)">
+            <summary>Get own doctor profile</summary>
+            <remarks>
+            Returns the full profile of the currently authenticated doctor.
+            Use this to obtain the doctor's profile ID for navigating to the profile page.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.UpdateProfile(System.Guid,DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest,System.Threading.CancellationToken)">
+             <summary>Update doctor profile</summary>
+             <remarks>
+             Partial update (PATCH semantics): only non-null fields are applied.
+             The authenticated user must be the doctor who owns this profile.
+            
+             **Updatable fields:** bio, clinicName, clinicAddress, city,
+             consultationFee, consultationDurationMinutes, isAvailable,
+             yearsOfExperience, latitude, longitude.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetStatistics(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get doctor statistics</summary>
+            <remarks>
+            Returns aggregate appointment counts, total revenue, and rating data
+            for the authenticated doctor. Only accessible by the profile owner.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.AddBlockedTime(System.Guid,DoctorConnect.Application.DTOs.Doctors.BlockedTimeRequest,System.Threading.CancellationToken)">
+             <summary>Block a time range</summary>
+             <remarks>
+             Marks a date/time range as unavailable (vacation, emergency, conference, etc.).
+             Slots within the range will not be bookable by patients.
+            
+             - `startUtc` and `endUtc` must be ISO 8601 UTC timestamps.
+             - The range can span multiple days (e.g., a week-long vacation).
+             - Maximum look-ahead: 2 years.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetBlockedTimes(System.Guid,System.Threading.CancellationToken)">
+            <summary>List blocked times</summary>
+            <remarks>
+            Returns all blocked time ranges for the doctor.
+            Only accessible by the profile owner.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.DeleteBlockedTime(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Delete blocked time</summary>
+            <remarks>
+            Removes a blocked time range. Only accessible by the profile owner.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetSchedule(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get doctor schedule</summary>
+            <remarks>
+            Returns the doctor's full weekly schedule (recurring availability windows).
+            Public — no authentication required.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.SetSchedule(System.Guid,DoctorConnect.Application.DTOs.Doctors.SetScheduleRequest,System.Threading.CancellationToken)">
+             <summary>Replace doctor schedule</summary>
+             <remarks>
+             Atomically replaces the entire weekly schedule. All existing slots are
+             soft-deleted and the submitted list is inserted. Rejects overlapping slots (422).
+            
+             Only accessible by the doctor who owns this profile.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.AddSlot(System.Guid,DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest,System.Threading.CancellationToken)">
+             <summary>Add availability slot</summary>
+             <remarks>
+             Adds a single recurring availability window to the doctor's schedule.
+             Rejects overlaps with existing active slots on the same day (422).
+            
+             Only accessible by the doctor who owns this profile.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.UpdateSlot(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest,System.Threading.CancellationToken)">
+            <summary>Update availability slot</summary>
+            <remarks>
+            Updates a single availability slot. Rejects overlaps with other active slots
+            on the same day (self-overlap excluded). Only accessible by the profile owner.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.DeleteSlot(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Delete availability slot</summary>
+            <remarks>
+            Soft-deletes a single availability slot. Only accessible by the profile owner.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.ToggleSlot(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Toggle availability slot</summary>
+            <remarks>
+            Flips the `isActive` flag on a slot (enable ↔ disable) without deleting it.
+            Only accessible by the profile owner.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetAvailableSlots(System.Guid,System.Nullable{System.DateOnly},System.Threading.CancellationToken)">
+             <summary>Get available slots for a date</summary>
+             <remarks>
+             Returns all generated time slots for the doctor on the specified date,
+             annotated with `isBooked`, `isBlocked`, and `isPast` flags.
+            
+             - `date` — required, ISO 8601 format (`YYYY-MM-DD`)
+             - Slot duration matches the doctor's `consultationDurationMinutes`
+             - Past slots (before current UTC time on today's date) are flagged but still returned
+            
+             Public — no authentication required.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.Create(DoctorConnect.Application.DTOs.Admin.AdminCreateDoctorRequest,System.Threading.CancellationToken)">
+            <summary>Create a doctor account (Admin only)</summary>
+            <remarks>
+            Creates the User account and Doctor profile in one request.
+            The doctor starts as **unverified** — use `PATCH /api/v1/admin/doctors/{id}/verify` to activate.
+            </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary>Delete a doctor profile (Admin only)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetAppointments(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+            <summary>Get a doctor's appointments (paginated)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetAvailableSlotsAlias(System.Guid,System.Nullable{System.DateOnly},System.Threading.CancellationToken)">
+            <summary>Get available time slots for a date (spec route alias for /slots)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.ApplyTemplate(System.Guid,DoctorConnect.Application.DTOs.Doctors.ApplyTemplateRequest,System.Threading.CancellationToken)">
+             <summary>Apply a schedule template</summary>
+             <remarks>
+             Replaces the doctor's entire weekly schedule with a predefined template.
+            
+             | Value | Template | Hours |
+             |-------|----------|-------|
+             | 0 | StandardWorkweek | Mon–Fri 08:00–17:00 |
+             | 1 | SplitShift | Mon–Fri 08:00–12:00 and 14:00–18:00 |
+             | 2 | WeekendClinic | Sat–Sun 09:00–13:00 |
+             | 3 | MorningOnly | Mon–Sat 08:00–12:00 |
+             | 4 | EveningOnly | Mon–Fri 17:00–21:00 |
+            
+             Only accessible by the doctor who owns this profile.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.DoctorsController.GetAvailableSlotsRange(System.Guid,System.Nullable{System.DateOnly},System.Nullable{System.DateOnly},System.Threading.CancellationToken)">
+             <summary>Get available slots for a date range</summary>
+             <remarks>
+             Returns a dictionary keyed by date string ("yyyy-MM-dd"), each containing
+             the list of time slots for that day. Range is capped at 30 days.
+            
+             - `from` — start date (inclusive), ISO 8601 (`YYYY-MM-DD`)
+             - `to` — end date (inclusive), ISO 8601 (`YYYY-MM-DD`)
+            
+             Public — no authentication required.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.NotificationsController.GetMyNotifications(DoctorConnect.Application.DTOs.Notifications.NotificationListQuery,System.Threading.CancellationToken)">
+            <summary>Get my notifications (paginated)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.NotificationsController.MarkAsRead(System.Guid,System.Threading.CancellationToken)">
+            <summary>Mark a notification as read</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.NotificationsController.MarkAllAsRead(System.Threading.CancellationToken)">
+            <summary>Mark all notifications as read</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.NotificationsController.GetPreferences(System.Threading.CancellationToken)">
+            <summary>Get my notification preferences</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.NotificationsController.SavePreferences(DoctorConnect.Application.DTOs.Notifications.NotificationPreferencesDto,System.Threading.CancellationToken)">
+            <summary>Save my notification preferences</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.NotificationsController.Send(DoctorConnect.Application.DTOs.Notifications.SendNotificationRequest,System.Threading.CancellationToken)">
+            <summary>Send a notification to a user (Admin only)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.GetMyProfile(System.Threading.CancellationToken)">
+            <summary>Get my patient profile</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get a patient profile by ID</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.Update(System.Guid,DoctorConnect.Application.DTOs.Patients.UpdatePatientProfileRequest,System.Threading.CancellationToken)">
+            <summary>Update a patient profile</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.UpdateMyProfile(DoctorConnect.Application.DTOs.Patients.UpdatePatientProfileRequest,System.Threading.CancellationToken)">
+            <summary>Update my patient profile</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.GetMyMedicalHistory(System.Threading.CancellationToken)">
+            <summary>Get my medical history (encrypted at rest)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.UpdateMyMedicalHistory(DoctorConnect.Application.DTOs.Patients.UpdateMedicalHistoryRequest,System.Threading.CancellationToken)">
+            <summary>Save my medical history (encrypted with AES-256)</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.GetAppointments(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+            <summary>Get appointments for a patient</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.GetDocuments(System.Guid,System.Threading.CancellationToken)">
+            <summary>Get patient documents</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.UploadDocument(System.Guid,Microsoft.AspNetCore.Http.IFormFile,DoctorConnect.Domain.Enums.DocumentType,System.String,System.Threading.CancellationToken)">
+            <summary>Upload a document for a patient</summary>
+            <remarks>Accepted formats: PDF, JPEG, PNG. Max size: 10 MB.</remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.PatientsController.DeleteDocument(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Delete a patient document</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.ReviewsController.Create(DoctorConnect.Application.DTOs.Reviews.CreateReviewRequest,System.Threading.CancellationToken)">
+            <summary>Submit a review for a completed appointment</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.ReviewsController.GetByDoctor(System.Guid,DoctorConnect.Application.DTOs.Reviews.GetDoctorReviewsQuery,System.Threading.CancellationToken)">
+            <summary>Get reviews for a doctor</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.ReviewsController.Update(System.Guid,DoctorConnect.Application.DTOs.Reviews.UpdateReviewRequest,System.Threading.CancellationToken)">
+            <summary>Update your own review</summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.ReviewsController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary>Delete a review (patient owner or admin)</summary>
+        </member>
+        <member name="T:DoctorConnect.API.Controllers.SpecialtiesController">
+            <summary>
+            Medical specialty reference data.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.SpecialtiesController.GetAll(System.Threading.CancellationToken)">
+            <summary>List all specialties</summary>
+            <remarks>
+            Returns the full catalog of active medical specialties, ordered by display order.
+            Used to populate specialty filter dropdowns in the UI.
+            Results are cached for 30 minutes.
+            </remarks>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="T:DoctorConnect.API.Controllers.UploadsController">
+             <summary>
+             File upload operations — currently limited to user avatar images.
+             </summary>
+             <remarks>
+             All endpoints require authentication.
+             Each user can only manage their own avatar.
+            
+             **Supported formats:** JPEG, PNG, WebP (validated via magic bytes — not just Content-Type).
+             **Maximum size:** 5 MB.
+            
+             Uploaded files are served as static content under <c>/uploads/</c>.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.UploadsController.UploadAvatar(Microsoft.AspNetCore.Http.IFormFile,System.Threading.CancellationToken)">
+             <summary>Upload profile picture</summary>
+             <remarks>
+             Replaces the authenticated user's avatar with the uploaded image.
+            
+             **Rules:**
+             - Accepted formats: JPEG, PNG, WebP (validated via magic bytes).
+             - Maximum size: 5 MB.
+             - The previous avatar is deleted from storage automatically.
+            
+             The returned `url` can be stored and used in `&lt;img src="..."&gt;` directly.
+             </remarks>
+        </member>
+        <member name="M:DoctorConnect.API.Controllers.UploadsController.DeleteAvatar(System.Threading.CancellationToken)">
+            <summary>Delete profile picture</summary>
+            <remarks>
+            Removes the authenticated user's avatar from storage and clears the database reference.
+            Idempotent — returns 200 even when the user has no avatar.
+            </remarks>
+        </member>
+        <member name="T:DoctorConnect.API.Extensions.MiddlewareExtensions">
+            <summary>
+            <see cref="T:Microsoft.AspNetCore.Builder.IApplicationBuilder"/> extension methods for DoctorConnect custom middleware.
+            Each method documents where it belongs in the pipeline.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseCorrelationId(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adds correlation ID propagation.
+            <para>
+            <b>Pipeline position:</b> Register as early as possible — before
+            <see cref="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseRequestLogging(Microsoft.AspNetCore.Builder.IApplicationBuilder)"/> and <see cref="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseExceptionHandling(Microsoft.AspNetCore.Builder.IApplicationBuilder)"/>
+            so that all downstream log entries carry the correlation ID.
+            </para>
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseSecurityHeaders(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adds HTTP security headers (CSP, HSTS, X-Frame-Options, etc.).
+            <para>
+            <b>Pipeline position:</b> After compression, before any business middleware.
+            Headers are appended to <i>all</i> responses including errors.
+            </para>
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseMaintenanceMode(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adds the maintenance mode gate (returns 503 when enabled via configuration).
+            <para>
+            <b>Pipeline position:</b> Early in the pipeline so that maintenance mode blocks
+            all requests before authentication, rate limiting, etc.
+            Supports hot-reload — no restart required to toggle.
+            </para>
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseExceptionHandling(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adds global unhandled-exception handling.
+            <para>
+            <b>Pipeline position:</b> After <see cref="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseCorrelationId(Microsoft.AspNetCore.Builder.IApplicationBuilder)"/> (so the correlation ID
+            is available in error responses) but before all business middleware.
+            </para>
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseRequestLogging(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adds structured HTTP access logging.
+            <para>
+            <b>Pipeline position:</b> After <see cref="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseCorrelationId(Microsoft.AspNetCore.Builder.IApplicationBuilder)"/> and
+            <see cref="M:DoctorConnect.API.Extensions.MiddlewareExtensions.UseExceptionHandling(Microsoft.AspNetCore.Builder.IApplicationBuilder)"/> so that all requests — including those that
+            produce errors — are logged with their final status code.
+            </para>
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.ServiceCollectionExtensions.AddStorageService(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Registers local file-system storage.
+            The <see cref="P:DoctorConnect.Infrastructure.Storage.StorageOptions.PhysicalBasePath"/> is resolved to an absolute path
+            under <c>WebRootPath</c> at startup so the service never receives a relative path.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Extensions.ServiceCollectionExtensions.AddMiddlewareOptions(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Registers configuration-bound option classes for custom middleware
+            (<see cref="T:DoctorConnect.API.Middleware.SecurityHeadersMiddleware"/>, <see cref="T:DoctorConnect.API.Middleware.MaintenanceModeMiddleware"/>).
+            Uses IOptionsMonitor internally so changes to appsettings
+            take effect at runtime without restarting the process.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.CorrelationIdMiddleware">
+            <summary>
+            Ensures every request carries a correlation ID:
+              1. Reads <c>X-Correlation-ID</c> from the incoming request (propagated by Angular / API Gateway).
+              2. Falls back to generating a new compact ID when none is present.
+              3. Echoes the ID back in the response header so the client can correlate frontend errors with backend logs.
+              4. Pushes the ID into Serilog's LogContext — all log statements for this request include it automatically.
+              5. Stores the ID in <c>HttpContext.Items</c> for downstream middleware (ExceptionMiddleware, RequestLoggingMiddleware).
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Middleware.CorrelationIdMiddleware.ResolveCorrelationId(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Returns the incoming correlation ID (validated) or generates a new compact one.
+            Max 64 chars accepted to prevent log-injection via oversized header values.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.ExceptionMiddleware">
+            <summary>
+            Global exception handler. Catches all unhandled exceptions and converts them to
+            structured JSON error responses, preserving the correlation ID and including
+            the authenticated user ID in error logs for easier incident investigation.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Middleware.ExceptionMiddleware.BuildError(Microsoft.AspNetCore.Http.HttpContext,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String[]})">
+            <summary>
+            Builds an <see cref="T:DoctorConnect.API.Middleware.ExceptionMiddleware.ErrorResponse"/> enriched with the request's correlation ID.
+            The correlation ID is read from <c>HttpContext.Items</c> where
+            <see cref="T:DoctorConnect.API.Middleware.CorrelationIdMiddleware"/> stored it, then falls back to
+            <c>Activity.Current.Id</c> and finally an empty string.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.ExceptionMiddleware.ErrorResponse.TraceId">
+            <summary>W3C Trace Context trace ID — use this when reporting issues to support.</summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.MaintenanceModeOptions">
+            <summary>Configuration for maintenance mode. Bound from <c>MaintenanceMode</c> config section.</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.MaintenanceModeOptions.IsEnabled">
+            <summary>When <c>true</c>, all requests (except bypasses) receive 503.</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.MaintenanceModeOptions.Message">
+            <summary>Human-readable message included in the 503 JSON response.</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.MaintenanceModeOptions.EstimatedEndUtc">
+            <summary>
+            Optional UTC timestamp of when the maintenance window ends.
+            Drives the <c>Retry-After</c> response header.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.MaintenanceModeOptions.BypassIPs">
+            <summary>
+            Client IP addresses (or CIDR prefixes) that bypass the maintenance gate.
+            Useful for internal health checks, admin access, or CI smoke tests.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.MaintenanceModeOptions.BypassPaths">
+            <summary>
+            Request path prefixes that always bypass maintenance mode.
+            Defaults cover the health check and browser favicon.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.MaintenanceModeMiddleware">
+             <summary>
+             Short-circuits all incoming requests with <c>503 Service Unavailable</c> when maintenance mode is active.
+            
+             <para>
+             Supports hot-reload via <see cref="T:Microsoft.Extensions.Options.IOptionsMonitor`1"/> — toggling <c>MaintenanceMode:IsEnabled</c>
+             in appsettings (or an Azure App Configuration override) takes effect immediately without a restart.
+             </para>
+            
+             <para>
+             Bypass order: configured paths → /swagger (Development only) → configured IP list.
+             </para>
+             </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.RequestLoggingMiddleware">
+             <summary>
+             Structured HTTP access log. Emits one log entry per completed request containing:
+             method, path, status code, elapsed time, client IP, user agent,
+             response size, and the request's correlation ID.
+            
+             Log level escalation:
+             <list type="bullet">
+               <item>5xx  → Error</item>
+               <item>4xx  → Warning</item>
+               <item>slow (>2 s) → Warning even if 2xx</item>
+               <item>otherwise → Information</item>
+             </list>
+            
+             Intentionally does not log request/response bodies to avoid PII exposure in logs.
+             </summary>
+        </member>
+        <member name="M:DoctorConnect.API.Middleware.RequestLoggingMiddleware.GetClientIp(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Resolves the real client IP, respecting <c>X-Forwarded-For</c> set by
+            Azure Front Door / Application Gateway / nginx.
+            Takes only the first entry to avoid IP-spoofing via header injection.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.SecurityHeadersOptions">
+            <summary>Configuration for security response headers. Bound from <c>SecurityHeaders</c> config section.</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.SecurityHeadersOptions.ContentSecurityPolicy">
+            <summary>
+            Full Content-Security-Policy directive string.
+            Set to empty string to omit the header entirely (e.g. when a CDN/WAF manages CSP).
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.SecurityHeadersOptions.EnableHsts">
+            <summary>Emit <c>Strict-Transport-Security</c>. Should be <c>false</c> in Development.</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.SecurityHeadersOptions.HstsMaxAgeDays">
+            <summary><c>max-age</c> value in days (default 365).</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.SecurityHeadersOptions.HstsIncludeSubDomains">
+            <summary>Append <c>includeSubDomains</c> to HSTS header.</summary>
+        </member>
+        <member name="P:DoctorConnect.API.Middleware.SecurityHeadersOptions.HstsPreload">
+            <summary>Append <c>preload</c> to HSTS header (requires prior HSTS preload list submission).</summary>
+        </member>
+        <member name="T:DoctorConnect.API.Middleware.SecurityHeadersMiddleware">
+            <summary>
+            Appends security headers to every response:
+            <list type="bullet">
+              <item><c>X-Content-Type-Options: nosniff</c> — prevent MIME sniffing</item>
+              <item><c>X-Frame-Options: DENY</c> — prevent clickjacking</item>
+              <item><c>X-XSS-Protection: 1; mode=block</c> — legacy XSS filter</item>
+              <item><c>Referrer-Policy: strict-origin-when-cross-origin</c></item>
+              <item><c>Permissions-Policy</c> — disable unused browser APIs</item>
+              <item><c>Content-Security-Policy</c> — configurable, see <see cref="T:DoctorConnect.API.Middleware.SecurityHeadersOptions"/></item>
+              <item><c>Strict-Transport-Security</c> — HTTPS only, configurable</item>
+              <item>Removes <c>Server</c> and <c>X-Powered-By</c> fingerprinting headers</item>
+            </list>
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.AuthorizeCheckOperationFilter">
+            <summary>
+            Adds JWT security requirements per-operation instead of globally.
+            - Endpoints with [Authorize] get the 🔒 padlock in Swagger UI.
+            - Endpoints with [AllowAnonymous] or no [Authorize] stay unlocked.
+            - Overrides the global AddSecurityRequirement which incorrectly applies to all endpoints.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.DefaultResponseFilter">
+            <summary>
+            Injects standard error responses (401, 429, 500) on every secured operation
+            so Angular developers know the full response contract without repeating
+            [ProducesResponseType] on every single action.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.EnumSchemaFilter">
+             <summary>
+             Enriches enum schemas with both numeric values AND names.
+             Default Swashbuckle only shows names (strings); this adds an x-enumNames
+             extension and appends descriptions so Angular developers know exact INT values.
+            
+             Input:  Status (enum, string)
+             Output: Status — 0: Pending | 1: Confirmed | 2: Cancelled | 3: Completed | 4: NoShow | 5: Rescheduled
+             </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.Examples.AppointmentExamplesFilter">
+            <summary>
+            Injects concrete request/response example values into Swagger operations
+            for the Appointments resource. Angular clients rely on these for
+            code generation with openapi-generator.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.Examples.AuthExamplesFilter">
+            <summary>
+            Injects Auth request/response examples (login, register, refresh).
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.ReturnsPaginationHeadersAttribute">
+            <summary>
+            Marker attribute — decorate actions that return pagination response headers.
+            Swagger will then document X-Total-Count and X-Total-Pages on those responses.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.API.Swagger.PaginationHeadersFilter">
+            <summary>
+            Detects [ReturnsPaginationHeaders] on actions and documents the
+            X-Total-Count / X-Total-Pages response headers so Angular's HttpClient
+            interceptors can type-check them at generation time.
+            </summary>
+        </member>
+    </members>
+</doc>

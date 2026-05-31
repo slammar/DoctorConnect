@@ -1,0 +1,1 @@
+import{y as e}from"./chunk-CTP7MI3S.js";function u(t){if(!t.success||t.data===null||t.data===void 0)throw new Error(t.message??"API error");return t.data}function i(t){let r=new e;for(let[a,n]of Object.entries(t))n!=null&&n!==""&&(r=r.set(a,String(n)));return r}export{u as a,i as b};

@@ -1,0 +1,23 @@
+2026-04-26 20:23:48.981 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:49.010 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:49.012 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:50.271 +01:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.022 +01:00 [ERR] An exception occurred in the database while saving changes for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken) {"EventId":{"Id":10000,"Name":"Microsoft.EntityFrameworkCore.Update.SaveChangesFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Update","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)

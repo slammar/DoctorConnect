@@ -1,0 +1,17 @@
+D:\DoctorConnect\src\DoctorConnect.Application\bin\Release\net8.0\DoctorConnect.Application.deps.json
+D:\DoctorConnect\src\DoctorConnect.Application\bin\Release\net8.0\DoctorConnect.Application.dll
+D:\DoctorConnect\src\DoctorConnect.Application\bin\Release\net8.0\DoctorConnect.Application.pdb
+D:\DoctorConnect\src\DoctorConnect.Application\bin\Release\net8.0\DoctorConnect.Application.xml
+D:\DoctorConnect\src\DoctorConnect.Application\bin\Release\net8.0\DoctorConnect.Domain.dll
+D:\DoctorConnect\src\DoctorConnect.Application\bin\Release\net8.0\DoctorConnect.Domain.pdb
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.csproj.AssemblyReference.cache
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.AssemblyInfoInputs.cache
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.AssemblyInfo.cs
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.csproj.CoreCompileInputs.cache
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorCo.6BAEA73C.Up2Date
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.dll
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\refint\DoctorConnect.Application.dll
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.xml
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\DoctorConnect.Application.pdb
+D:\DoctorConnect\src\DoctorConnect.Application\obj\Release\net8.0\ref\DoctorConnect.Application.dll

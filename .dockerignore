@@ -1,0 +1,41 @@
+# ── Root .dockerignore ────────────────────────────────────────────────────────
+# Applied when building the API image from the solution root.
+
+# Build outputs
+**/bin/
+**/obj/
+**/dist/
+
+# Test projects
+tests/
+
+# Frontend (handled by frontend/Dockerfile separately)
+frontend/
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.azure/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+**/*.DotSettings.user
+
+# Docker
+**/Dockerfile
+**/.dockerignore
+docker-compose*.yml
+
+# Logs
+logs/
+**/*.log
+
+# Secrets — never include in image context
+**/appsettings.Production.json
+**/*.env
+**/.env*
+**/secrets.json

@@ -1,0 +1,242 @@
+2026-04-27 10:24:40.856 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:24:40.897 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:24:40.897 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:02.456 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:02.520 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:02.521 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:03.327 +01:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:06.089 +01:00 [WRN] Failed to determine the https port for redirect. {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNL47RF6JJSJ","RequestPath":"/api/v1/auth/register/patient","CorrelationId":"78dd51a2143f4ab5","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:06.193 +01:00 [INF] HTTP POST /api/v1/auth/register/patient → 200 in 96ms | IP: unknown | UA: - | Size: -B | CorrelationId: 78dd51a2143f4ab5 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47RF6JJSJ","RequestPath":"/api/v1/auth/register/patient","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:25:06.217 +01:00 [ERR] HTTP 500 — POST /api/v1/auth/register/patient — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 78dd51a2143f4ab5] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47RF6JJSJ","RequestPath":"/api/v1/auth/register/patient","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:26:54.770 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:26:54.831 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:26:54.833 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:26:56.944 +01:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:00.163 +01:00 [WRN] Failed to determine the https port for redirect. {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNL47SH6AAEM","RequestPath":"/api/v1/appointments/my","CorrelationId":"c7cc95b540ea4755","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:00.309 +01:00 [INF] HTTP GET /api/v1/appointments/my → 200 in 142ms | IP: unknown | UA: - | Size: -B | CorrelationId: c7cc95b540ea4755 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEM","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:00.324 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/my — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: c7cc95b540ea4755] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEM","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:00.920 +01:00 [INF] HTTP GET /api/v1/notifications/unread-count → 200 in 3ms | IP: unknown | UA: - | Size: -B | CorrelationId: 61546ee188314f79 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEN","RequestPath":"/api/v1/notifications/unread-count","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:00.921 +01:00 [ERR] HTTP 500 — GET /api/v1/notifications/unread-count — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 61546ee188314f79] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEN","RequestPath":"/api/v1/notifications/unread-count","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:00.984 +01:00 [INF] HTTP POST /api/v1/appointments → 200 in 24ms | IP: unknown | UA: - | Size: -B | CorrelationId: 53eb6fba5f904588 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEO","RequestPath":"/api/v1/appointments","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:00.985 +01:00 [ERR] HTTP 500 — POST /api/v1/appointments — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 53eb6fba5f904588] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEO","RequestPath":"/api/v1/appointments","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:00.996 +01:00 [INF] HTTP GET /api/v1/notifications → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: 48721aae2d004555 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEP","RequestPath":"/api/v1/notifications","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:00.997 +01:00 [ERR] HTTP 500 — GET /api/v1/notifications — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 48721aae2d004555] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEP","RequestPath":"/api/v1/notifications","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.252 +01:00 [INF] HTTP GET /api/v1/appointments/doctor/00000000-0000-0000-0000-000000000011/schedule → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: e35bb9fdfa3e4500 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEQ","RequestPath":"/api/v1/appointments/doctor/00000000-0000-0000-0000-000000000011/schedule","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.256 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/doctor/00000000-0000-0000-0000-000000000011/schedule — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: e35bb9fdfa3e4500] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEQ","RequestPath":"/api/v1/appointments/doctor/00000000-0000-0000-0000-000000000011/schedule","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.343 +01:00 [INF] HTTP GET /api/v1/doctors → 200 in 12ms | IP: unknown | UA: - | Size: -B | CorrelationId: b1202a868650406f {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAER","RequestPath":"/api/v1/doctors","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.344 +01:00 [ERR] HTTP 500 — GET /api/v1/doctors — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: b1202a868650406f] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAER","RequestPath":"/api/v1/doctors","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.364 +01:00 [INF] HTTP GET /api/v1/admin/stats → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: 2165342c7f814ed8 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAES","RequestPath":"/api/v1/admin/stats","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.365 +01:00 [ERR] HTTP 500 — GET /api/v1/admin/stats — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 2165342c7f814ed8] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAES","RequestPath":"/api/v1/admin/stats","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.427 +01:00 [INF] HTTP GET /api/v1/appointments/a9f7fd68-0a93-44c3-acaf-40a8bc8a1e1a → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: 4c83de1bd2594831 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAET","RequestPath":"/api/v1/appointments/a9f7fd68-0a93-44c3-acaf-40a8bc8a1e1a","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.428 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/a9f7fd68-0a93-44c3-acaf-40a8bc8a1e1a — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 4c83de1bd2594831] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAET","RequestPath":"/api/v1/appointments/a9f7fd68-0a93-44c3-acaf-40a8bc8a1e1a","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.465 +01:00 [INF] HTTP GET /api/v1/appointments/my → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: d71a887ee9e94de9 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEU","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.467 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/my — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: d71a887ee9e94de9] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEU","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.483 +01:00 [INF] HTTP GET /api/v1/appointments/my → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: e5576dda63004820 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAEV","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.483 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/my — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: e5576dda63004820] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAEV","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-27 10:27:01.500 +01:00 [INF] HTTP GET /api/v1/appointments/my → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: ac35654f9f9544b4 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL47SH6AAF0","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 10:27:01.500 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/my — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: ac35654f9f9544b4] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL47SH6AAF0","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40

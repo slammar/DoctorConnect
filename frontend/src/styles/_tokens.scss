@@ -1,0 +1,165 @@
+// ── DoctorConnect — Design Tokens ─────────────────────────────────────────────
+// Teal-based medical palette. Import this file first in styles.scss.
+// All tokens are CSS custom properties so they work in both SCSS and templates.
+
+:root {
+  // ── Primary (teal / cyan) ──────────────────────────────────────────────────
+  --dc-primary-50:  #F0FDFA;
+  --dc-primary-100: #CCFBF1;
+  --dc-primary-200: #99F6E4;
+  --dc-primary-300: #5EEAD4;
+  --dc-primary-400: #2DD4BF;
+  --dc-primary-500: #14B8A6;
+  --dc-primary-600: #0D9488;
+  --dc-primary-700: #0F766E;   // main brand — passes AA on white
+  --dc-primary-800: #115E59;
+  --dc-primary-900: #134E4A;
+
+  --dc-primary:       #0F766E;
+  --dc-primary-light: #14B8A6;
+  --dc-primary-dark:  #115E59;
+  --dc-primary-rgb:   15, 118, 110;
+
+  // ── Neutrals (slate) ──────────────────────────────────────────────────────
+  --dc-gray-50:  #F8FAFC;
+  --dc-gray-100: #F1F5F9;
+  --dc-gray-200: #E2E8F0;
+  --dc-gray-300: #CBD5E1;
+  --dc-gray-400: #94A3B8;
+  --dc-gray-500: #64748B;
+  --dc-gray-600: #475569;
+  --dc-gray-700: #334155;
+  --dc-gray-800: #1E293B;
+  --dc-gray-900: #0F172A;
+
+  // ── Semantic colors ────────────────────────────────────────────────────────
+  --dc-success:       #10B981;
+  --dc-success-light: #D1FAE5;
+  --dc-success-text:  #065F46;
+
+  --dc-warning:       #F59E0B;
+  --dc-warning-light: #FEF3C7;
+  --dc-warning-text:  #92400E;
+
+  --dc-danger:        #EF4444;
+  --dc-danger-light:  #FEE2E2;
+  --dc-danger-text:   #991B1B;
+
+  --dc-info:          #3B82F6;
+  --dc-info-light:    #DBEAFE;
+  --dc-info-text:     #1E40AF;
+
+  // ── Surface / background ──────────────────────────────────────────────────
+  --dc-surface:         #FFFFFF;
+  --dc-surface-alt:     #F8FAFC;
+  --dc-surface-raised:  #FFFFFF;
+  --dc-bg:              #F1F5F9;
+  --dc-border:          #E2E8F0;
+  --dc-border-strong:   #CBD5E1;
+
+  // ── Typography ────────────────────────────────────────────────────────────
+  --dc-text:            #0F172A;
+  --dc-text-secondary:  #334155;
+  --dc-text-muted:      #64748B;
+  --dc-text-disabled:   #94A3B8;
+
+  // ── Layout ────────────────────────────────────────────────────────────────
+  --dc-sidebar-width:     240px;
+  --dc-sidebar-collapsed: 72px;
+  --dc-topbar-height:     64px;
+
+  // Sidebar dark surface
+  --dc-sidebar-bg:        #0F172A;
+  --dc-sidebar-hover:     rgba(255,255,255,0.06);
+  --dc-sidebar-active:    rgba(var(--dc-primary-rgb), 0.18);
+  --dc-sidebar-text:      rgba(255,255,255,0.70);
+  --dc-sidebar-text-active: #FFFFFF;
+  --dc-sidebar-icon:      rgba(255,255,255,0.50);
+  --dc-sidebar-icon-active: var(--dc-primary-light);
+  --dc-sidebar-border:    rgba(255,255,255,0.08);
+
+  // ── Radius ────────────────────────────────────────────────────────────────
+  --dc-radius-xs:  4px;
+  --dc-radius-sm:  6px;
+  --dc-radius:     10px;
+  --dc-radius-lg:  16px;
+  --dc-radius-xl:  24px;
+  --dc-radius-2xl: 32px;
+  --dc-radius-full: 9999px;
+
+  // ── Shadows ───────────────────────────────────────────────────────────────
+  --dc-shadow-xs:  0 1px 2px rgba(0,0,0,0.05);
+  --dc-shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --dc-shadow:     0 4px 16px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  --dc-shadow-md:  0 8px 24px rgba(0,0,0,0.09), 0 2px 8px rgba(0,0,0,0.05);
+  --dc-shadow-lg:  0 16px 48px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+
+  // ── Transitions ───────────────────────────────────────────────────────────
+  --dc-transition-fast:   all 0.15s ease;
+  --dc-transition:        all 0.2s ease;
+  --dc-transition-slow:   all 0.35s ease;
+
+  // ── Z-index ───────────────────────────────────────────────────────────────
+  --dc-z-sidebar:   200;
+  --dc-z-topbar:    100;
+  --dc-z-dropdown:  300;
+  --dc-z-modal:     400;
+  --dc-z-toast:     500;
+  --dc-z-overlay:   1000;
+
+  // ── Navigation (used by app-shell) ────────────────────────────────────────
+  --dc-nav-active-bg:    #F0FDFA;
+  --dc-nav-active-color: #0F766E;
+  --dc-nav-hover-bg:     #F8FAFC;
+  --dc-nav-section-label: #CBD5E1;
+}
+
+// ── Dark theme ────────────────────────────────────────────────────────────────
+
+[data-theme="dark"] {
+  // Surface / background (slate-based to match existing palette)
+  --dc-bg:              #0F172A;
+  --dc-surface:         #1E293B;
+  --dc-surface-alt:     #162032;
+  --dc-surface-raised:  #253449;
+  --dc-border:          #334155;
+  --dc-border-strong:   #475569;
+
+  // Typography
+  --dc-text:            #F1F5F9;
+  --dc-text-secondary:  #CBD5E1;
+  --dc-text-muted:      #94A3B8;
+  --dc-text-disabled:   #64748B;
+
+  // Semantic — soft tinted backgrounds instead of light pastels
+  --dc-success-light:   rgba(16,185,129,0.15);
+  --dc-success-text:    #34D399;
+  --dc-warning-light:   rgba(245,158,11,0.15);
+  --dc-warning-text:    #FCD34D;
+  --dc-danger-light:    rgba(239,68,68,0.15);
+  --dc-danger-text:     #F87171;
+  --dc-info-light:      rgba(59,130,246,0.15);
+  --dc-info-text:       #93C5FD;
+
+  // Gray overrides (flip the scale so gray-50 is the darkest)
+  --dc-gray-50:  #1E293B;
+  --dc-gray-100: #1E293B;
+  --dc-gray-200: #334155;
+  --dc-gray-300: #475569;
+  --dc-gray-400: #64748B;
+  --dc-gray-500: #94A3B8;
+  --dc-gray-600: #CBD5E1;
+
+  // Shadows — more prominent in dark
+  --dc-shadow-xs: 0 1px 2px rgba(0,0,0,0.4);
+  --dc-shadow-sm: 0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
+  --dc-shadow:    0 4px 16px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4);
+  --dc-shadow-md: 0 8px 24px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.5);
+  --dc-shadow-lg: 0 16px 48px rgba(0,0,0,0.8), 0 4px 16px rgba(0,0,0,0.6);
+
+  // Navigation
+  --dc-nav-active-bg:    rgba(20,184,166,0.13);
+  --dc-nav-active-color: #5EEAD4;
+  --dc-nav-hover-bg:     rgba(255,255,255,0.05);
+  --dc-nav-section-label: #475569;
+}

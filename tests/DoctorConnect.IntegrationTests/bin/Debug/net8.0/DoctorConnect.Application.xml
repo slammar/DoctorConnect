@@ -1,0 +1,1134 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DoctorConnect.Application</name>
+    </assembly>
+    <members>
+        <member name="T:DoctorConnect.Application.DTOs.Admin.PendingDoctorDto">
+            <summary>Doctor awaiting admin verification.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Admin.AdminCreateDoctorRequest">
+            <summary>Admin-initiated doctor account creation (User + Doctor profile in one request).</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Admin.VerifyDoctorRequest">
+            <summary>Request body for verifying or rejecting a doctor.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Admin.VerifyDoctorRequest.Approve">
+            <summary>True = approve; false = reject (suspends account).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Admin.VerifyDoctorRequest.Note">
+            <summary>Optional admin note (required when rejecting).</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest">
+            <summary>Payload for booking a new appointment.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest.DoctorId">
+            <summary>
+            The doctor's unique identifier.
+            </summary>
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest.ScheduledAt">
+            <summary>
+            Desired appointment date and time in UTC.
+            Must be at least 30 minutes in the future.
+            </summary>
+            <example>2026-04-20T09:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest.Reason">
+            <summary>
+            Patient-supplied reason for the visit (visible to the doctor before the consultation).
+            </summary>
+            <example>Consultation de suivi — douleurs thoraciques légères</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest.IsFirstVisit">
+            <summary>
+            Whether this is the patient's first visit with this doctor.
+            </summary>
+            <example>false</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.CreateAppointmentRequest.IsVirtual">
+            <summary>
+            Request a virtual (video) consultation.
+            </summary>
+            <example>false</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.UpdateAppointmentRequest">
+            <summary>Partial update for a pending or confirmed appointment.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.UpdateAppointmentRequest.ScheduledAt">
+            <summary>
+            New date/time. Must be ≥ 30 min in the future and conflict-free.
+            </summary>
+            <example>2026-04-21T10:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.UpdateAppointmentRequest.Reason">
+            <summary>Updated reason for visit.</summary>
+            <example>Douleur thoracique persistante, aggravation depuis 48h</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.UpdateAppointmentRequest.Notes">
+            <summary>Doctor-added notes (only the doctor can set this field).</summary>
+            <example>ECG normal. Suivi dans 3 semaines.</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.UpdateAppointmentRequest.IsVirtual">
+            <summary>Switch between in-person and virtual consultation.</summary>
+            <example>true</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.CancelAppointmentRequest">
+            <summary>Payload required to cancel an appointment.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.CancelAppointmentRequest.Reason">
+            <summary>
+            Mandatory reason for cancellation.
+            Minimum 10 characters to prevent empty cancellations.
+            </summary>
+            <example>Indisponibilité imprévue — urgence familiale</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.RescheduleAppointmentRequest">
+            <summary>Payload to reschedule an appointment to a new date/time.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.RescheduleAppointmentRequest.NewScheduledAt">
+            <summary>New desired appointment date and time (UTC). Must be ≥ 30 min in the future.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.RescheduleAppointmentRequest.Reason">
+            <summary>Optional updated reason for visit.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery">
+            <summary>Query parameters for paginated appointment lists.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery.Page">
+            <summary>Page number (1-based).</summary>
+            <example>1</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery.PageSize">
+            <summary>Number of items per page (max 50).</summary>
+            <example>10</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery.Status">
+            <summary>
+            Optional status filter.
+            Omit to return all statuses.
+            </summary>
+            <example>Confirmed</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto">
+            <summary>Lightweight appointment summary for list views.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.Id">
+            <summary>Appointment unique identifier.</summary>
+            <example>a1b2c3d4-0000-0000-0000-000000000001</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.ScheduledAt">
+            <summary>Appointment start date and time (UTC).</summary>
+            <example>2026-04-20T09:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.EndTime">
+            <summary>Appointment end date and time (UTC).</summary>
+            <example>2026-04-20T09:30:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.Status">
+            <summary>
+            Current status as integer.
+            0=Pending | 1=Confirmed | 2=Cancelled | 3=Completed | 4=NoShow | 5=Rescheduled
+            </summary>
+            <example>Confirmed</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.StatusLabel">
+            <summary>Human-readable status label.</summary>
+            <example>Confirmed</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.IsVirtual">
+            <summary>Whether the appointment is a virtual (video) consultation.</summary>
+            <example>false</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.Reason">
+            <summary>Patient's stated reason for visit.</summary>
+            <example>Consultation de suivi</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.Fee">
+            <summary>Consultation fee in Tunisian Dinars (TND).</summary>
+            <example>50.000</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentSummaryDto.Doctor">
+            <summary>Assigned doctor summary.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto">
+            <summary>Full appointment details including patient and doctor info.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.Notes">
+            <summary>Doctor's private post-consultation notes.</summary>
+            <example>ECG normal. Suivi dans 3 semaines.</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.CancellationReason">
+            <summary>Reason provided when the appointment was cancelled.</summary>
+            <example>Indisponibilité imprévue</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.IsPaid">
+            <summary>Whether the consultation fee has been collected.</summary>
+            <example>false</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.IsFirstVisit">
+            <summary>Whether this is the patient's first visit with this doctor.</summary>
+            <example>false</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.MeetingLink">
+            <summary>Video call link (only present for virtual appointments).</summary>
+            <example>https://meet.doctorconnect.tn/room/abc123</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.ConfirmedAt">
+            <summary>Timestamp when the doctor confirmed the appointment (UTC).</summary>
+            <example>2026-04-15T14:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.CancelledAt">
+            <summary>Timestamp when the appointment was cancelled (UTC).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.AppointmentDetailDto.Patient">
+            <summary>Patient details.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto">
+            <summary>Concise doctor info embedded in appointment responses.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.Id">
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.FullName">
+            <example>Dr. Mehdi Trabelsi</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.Speciality">
+            <example>Cardiologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.ClinicName">
+            <example>Clinique Carthage</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.City">
+            <example>Tunis</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.ProfilePictureUrl">
+            <example>/avatars/doctors/mehdi-trabelsi.jpg</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.DoctorSummaryDto.AverageRating">
+            <summary>Average rating out of 5.0</summary>
+            <example>4.8</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Appointments.PatientSummaryDto">
+            <summary>Concise patient info embedded in appointment responses.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.PatientSummaryDto.Id">
+            <example>b2c3d4e5-0000-0000-0000-000000000002</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.PatientSummaryDto.FullName">
+            <example>Amine Ben Salah</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Appointments.PatientSummaryDto.PhoneNumber">
+            <example>+216 22 123 456</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Auth.TunisianPhoneAttribute">
+            <summary>
+            Validates Tunisian mobile phone numbers: <c>+216</c> followed by 8 digits
+            where the first subscriber digit is 2–9 (covers all current operators).
+            Examples: +21692123456 (Ooredoo), +21655987654 (Ooredoo), +21698112233 (TT).
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest">
+            <summary>Payload to register a new <b>Doctor</b> account.</summary>
+            <remarks>
+            Doctor accounts are created with <c>IsVerified = false</c> and require admin
+            approval before appearing in public search results.
+            </remarks>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest.Email">
+            <summary>Professional email — required for doctors, must be unique.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest.PhoneNumber">
+            <summary>Tunisian mobile phone: +216XXXXXXXX</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest.LicenseNumber">
+            <summary>Official medical license number issued by the Ordre des Médecins de Tunisie.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest.SpecialtyId">
+            <summary>Must reference an existing specialty from <c>GET /api/v1/specialties</c>.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest">
+            <summary>Payload to register a new <b>Patient</b> account.</summary>
+            <remarks>
+            Email is optional — patients may register with a phone number only.
+            At least one of <c>Email</c> or <c>PhoneNumber</c> must be provided.
+            </remarks>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest.Email">
+            <summary>Optional. If provided, must be unique across all accounts.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest.PhoneNumber">
+            <summary>Required if no email provided. Tunisian format: +216XXXXXXXX</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest.Validate(System.ComponentModel.DataAnnotations.ValidationContext)">
+            <summary>Either Email or PhoneNumber (or both) must be supplied.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Auth.RegisterRequest">
+            <summary>Kept for backward-compatibility. Prefer <see cref="T:DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest"/> or <see cref="T:DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest"/>.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.LoginRequest.Email">
+            <summary>
+            Email address <b>or</b> Tunisian phone number (+216XXXXXXXX).
+            The server auto-detects which type was supplied.
+            </summary>
+            <example>mehdi@clinique-carthage.tn</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.ForgotPasswordRequest.PhoneNumber">
+            <summary>Tunisian mobile phone number in +216XXXXXXXX format.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.ResetPasswordRequest.PhoneNumber">
+            <summary>Tunisian mobile phone number in +216XXXXXXXX format.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.ResetPasswordRequest.Otp">
+            <summary>6-digit OTP received via SMS.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Auth.VerifyPhoneRequest">
+            <summary>OTP submitted to verify the user's phone number.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Auth.VerifyPhoneRequest.Otp">
+            <summary>6-digit OTP received via SMS.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Common.HomeStatsDto">
+            <summary>Public home-page aggregate statistics.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Common.PagedResultDto`1">
+            <summary>
+            Generic paginated result wrapper.
+            Pagination metadata is also returned in response headers
+            <c>X-Total-Count</c> and <c>X-Total-Pages</c>.
+            </summary>
+            <typeparam name="T">Item type</typeparam>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.Items">
+            <summary>Current page items.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.TotalCount">
+            <summary>Total number of items matching the query (before pagination).</summary>
+            <example>87</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.Page">
+            <summary>Current page number (1-based).</summary>
+            <example>1</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.PageSize">
+            <summary>Requested page size.</summary>
+            <example>10</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.TotalPages">
+            <summary>Total number of pages.</summary>
+            <example>9</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.HasNextPage">
+            <summary>Whether there is a next page.</summary>
+            <example>true</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.PagedResultDto`1.HasPreviousPage">
+            <summary>Whether there is a previous page.</summary>
+            <example>false</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Common.ApiResponse`1">
+            <summary>
+            Standard API response envelope used by all endpoints.
+            On error, <c>data</c> is null and <c>errors</c> may contain field-level validation details.
+            </summary>
+            <typeparam name="T">Payload type (null on error responses)</typeparam>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.ApiResponse`1.Success">
+            <summary>Whether the operation succeeded.</summary>
+            <example>true</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.ApiResponse`1.Message">
+            <summary>Human-readable message (success confirmation or error summary).</summary>
+            <example>Appointment booked successfully.</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.ApiResponse`1.Data">
+            <summary>Response payload. Null on error.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.ApiResponse`1.Errors">
+            <summary>
+            Field-level validation errors, keyed by field name.
+            Only present when <c>success</c> is false and the error is a validation error.
+            </summary>
+            <example>{ "email": ["Email is required.", "Invalid email format."] }</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Common.FileUploadRequest">
+            <summary>Payload sent to the upload service (replaces IFormFile in the Application layer).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.FileUploadRequest.Content">
+            <summary>Raw byte stream. Position must be at 0 when passed to the service.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.FileUploadRequest.FileName">
+            <summary>Original file name as provided by the client.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.FileUploadRequest.ContentType">
+            <summary>MIME type declared by the client (verified against magic bytes in the service).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.FileUploadRequest.Length">
+            <summary>Total byte length of the stream.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Common.UploadResultDto">
+            <summary>Response returned after a successful file upload.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.UploadResultDto.Url">
+            <summary>Public URL to retrieve the uploaded file (e.g. /uploads/avatars/2026/04/abc.jpg).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.UploadResultDto.FileName">
+            <summary>Sanitized file name stored on disk (GUID-based).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.UploadResultDto.SizeBytes">
+            <summary>File size in bytes.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Common.UploadResultDto.ContentType">
+            <summary>Detected MIME type (validated via magic bytes).</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery">
+            <summary>Query parameters for doctor search.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Page">
+            <example>1</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.PageSize">
+            <example>12</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Limit">
+            <summary>
+            Alias for <see cref="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.PageSize"/> — matches the <c>?limit=N</c> convention.
+            When provided, takes precedence over <c>pageSize</c>.
+            </summary>
+            <example>20</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.SpecialtyId">
+            <summary>Filter by specialty ID (preferred over <see cref="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Specialty"/> name).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Specialty">
+            <summary>
+            Filter by specialty name (NameFr, NameAr, or code).
+            Resolved to an ID in the service layer. Ignored when <see cref="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.SpecialtyId"/> is set.
+            </summary>
+            <example>Cardiologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.City">
+            <summary>Filter by city (case-insensitive, accent-insensitive exact match).</summary>
+            <example>Tunis</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Name">
+            <summary>Search by doctor name or clinic name (partial match).</summary>
+            <example>Trabelsi</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Date">
+            <summary>
+            Filter to doctors who have at least one availability window on this date.
+            ISO 8601 date (yyyy-MM-dd). Does not guarantee remaining free slots.
+            </summary>
+            <example>2025-10-15</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.MinRating">
+            <summary>Minimum average rating (0–5). Applied in SQL.</summary>
+            <example>4.0</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Latitude">
+            <summary>
+            Caller latitude for distance calculation and <see cref="F:DoctorConnect.Domain.Enums.DoctorSortBy.Distance"/> sort.
+            </summary>
+            <example>36.8188</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.Longitude">
+            <summary>
+            Caller longitude for distance calculation and <see cref="F:DoctorConnect.Domain.Enums.DoctorSortBy.Distance"/> sort.
+            </summary>
+            <example>10.1658</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.SortBy">
+            <summary>
+            Sort order. Default: <see cref="F:DoctorConnect.Domain.Enums.DoctorSortBy.Rating"/>.
+            <see cref="F:DoctorConnect.Domain.Enums.DoctorSortBy.Distance"/> requires <c>latitude</c> and <c>longitude</c>;
+            falls back to Rating when coordinates are missing.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SearchDoctorsQuery.IsVirtual">
+            <summary>Filter to doctors accepting virtual consultations (reserved — not yet in domain).</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto">
+            <summary>Lightweight doctor summary for list views.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.Id">
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.FullName">
+            <example>Dr. Mehdi Trabelsi</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.Speciality">
+            <summary>Specialty name in French.</summary>
+            <example>Cardiologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.SpecialtyId">
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.LicenseNumber">
+            <example>TN-CARDIO-00123</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.City">
+            <example>Tunis</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.ClinicName">
+            <example>Clinique Carthage</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.ConsultationFee">
+            <summary>Consultation fee in TND.</summary>
+            <example>50.000</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.AverageRating">
+            <summary>Average rating (0–5).</summary>
+            <example>4.8</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.ProfilePictureUrl">
+            <example>/avatars/doctors/mehdi-trabelsi.jpg</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.Bio">
+            <example>Cardiologue avec 15 ans d'expérience au CHU Tunis.</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.YearsOfExperience">
+            <example>12</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorSummaryDto.DistanceKm">
+            <summary>
+            Straight-line distance from the search coordinates in km (Haversine formula).
+            <c>null</c> when <c>latitude</c>/<c>longitude</c> were not provided in the query,
+            or when the doctor has no recorded coordinates.
+            </summary>
+            <example>3.4</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto">
+            <summary>Full doctor profile including availability schedule.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.UserId">
+            <summary>The User account ID that owns this doctor profile (matches JWT sub claim).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.PhoneNumber">
+            <example>+216 22 123 456</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.Address">
+            <example>Avenue Habib Bourguiba, Tunis 1001</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.WorkingHours">
+            <summary>Weekly availability schedule.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.TotalReviews">
+            <example>142</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.ConsultationDurationMinutes">
+            <summary>Duration of one consultation slot in minutes (e.g., 30).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorDetailDto.TodayAvailableSlots">
+            <summary>
+            Available and booked slots for today (UTC date).
+            Computed fresh on every request — not cached.
+            Empty when the doctor has no working hours today.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto">
+            <summary>A single day-of-week availability slot (used in public DoctorDetailDto.WorkingHours).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto.Id">
+            <summary>Database ID of this availability slot.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto.DayOfWeek">
+            <summary>0 = Sunday … 6 = Saturday (mirrors JS Date.getDay()).</summary>
+            <example>1</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto.StartTime">
+            <summary>Start time in "HH:mm" format (24h UTC).</summary>
+            <example>09:00</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto.EndTime">
+            <summary>End time in "HH:mm" format (24h UTC).</summary>
+            <example>17:00</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto.SlotDurationMinutes">
+            <summary>Consultation slot duration in minutes.</summary>
+            <example>30</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.ScheduleDto">
+            <summary>Full weekly schedule returned to doctor owners.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ScheduleDto.ConsultationDurationMinutes">
+            <summary>Duration of each consultation slot in minutes.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ScheduleDto.Slots">
+            <summary>All recurring availability windows, ordered by day then start time.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ScheduleDto.LastUpdatedAt">
+            <summary>UTC timestamp when the schedule was last modified.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest">
+            <summary>
+            Request body to create or update a single availability window.
+            Overlap with an existing active window on the same day is rejected (422).
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest.DayOfWeek">
+            <summary>0 = Sunday … 6 = Saturday.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest.StartTime">
+            <summary>Window open time in 24h "HH:mm" format (UTC).</summary>
+            <example>09:00</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest.EndTime">
+            <summary>Window close time in 24h "HH:mm" format (UTC).</summary>
+            <example>17:00</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.SetScheduleRequest">
+            <summary>
+            Replaces the doctor's entire weekly schedule atomically.
+            All existing slots are soft-deleted and the supplied list takes their place.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SetScheduleRequest.Slots">
+            <summary>New list of availability windows (may be empty to clear the schedule).</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest">
+            <summary>
+            Fields a doctor is allowed to self-update.
+            All properties are nullable — only non-null values are applied (PATCH semantics).
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.Bio">
+            <summary>Short professional bio displayed on the public profile. Max 2000 chars.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.ClinicName">
+            <example>Clinique Carthage</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.ClinicAddress">
+            <example>Avenue Habib Bourguiba, Tunis 1001</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.City">
+            <example>Tunis</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.ConsultationFee">
+            <summary>Consultation fee in TND. Must be greater than zero and at most 10 000.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.ConsultationDurationMinutes">
+            <summary>Duration of one consultation in minutes. Allowed: 15, 30, 45, 60.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.IsAvailable">
+            <summary>Set to false to temporarily hide the doctor from search results.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest.YearsOfExperience">
+            <example>12</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto">
+            <summary>Aggregate statistics visible only to the doctor owning the profile.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.TotalAppointments">
+            <summary>Total appointments ever (all statuses).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.CompletedAppointments">
+            <summary>Completed consultations.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.UpcomingAppointments">
+            <summary>Pending + Confirmed appointments (upcoming).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.CancelledAppointments">
+            <summary>Cancelled + NoShow appointments.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.TotalRevenue">
+            <summary>Sum of paid fees in TND.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.AverageRating">
+            <summary>Average rating (0–5). Decimal precision: 2.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.DoctorStatisticsDto.TotalReviews">
+            <summary>Total number of patient reviews.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.BlockedTimeRequest">
+            <summary>Request to mark a date/time range as unavailable (vacation, emergency, etc.).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.BlockedTimeRequest.StartUtc">
+            <summary>Block start (UTC). ISO 8601 format.</summary>
+            <example>2026-07-01T08:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.BlockedTimeRequest.EndUtc">
+            <summary>Block end (UTC, exclusive). Must be after StartUtc.</summary>
+            <example>2026-07-14T18:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.BlockedTimeRequest.Reason">
+            <example>Congé annuel</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.BlockedTimeDto">
+            <summary>A confirmed blocked time range.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.BlockedTimeDto.StartUtc">
+            <example>2026-07-01T08:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.BlockedTimeDto.EndUtc">
+            <example>2026-07-14T18:00:00Z</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.BlockedTimeDto.Reason">
+            <example>Congé annuel</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.GetAvailableSlotsQuery">
+            <summary>Query parameters for fetching available slots on a specific date.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.GetAvailableSlotsQuery.Date">
+            <summary>Date for which to return slots (ISO 8601, e.g. 2026-05-20).</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto">
+            <summary>One bookable (or already booked) time slot on a given day.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto.StartTime">
+            <summary>Slot start in "HH:mm" format (UTC).</summary>
+            <example>09:00</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto.EndTime">
+            <summary>Slot end in "HH:mm" format (UTC).</summary>
+            <example>09:30</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto.IsAvailable">
+            <summary>True if the slot has not been booked and is not in a blocked range.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto.IsBooked">
+            <summary>True when the slot already has a confirmed or pending appointment.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto.IsBlocked">
+            <summary>True when the slot falls inside a doctor-defined blocked-time range.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.TimeSlotDto.IsPast">
+            <summary>True when the slot start time is before the current UTC moment.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.ApplyTemplateRequest">
+            <summary>Request body for applying a predefined schedule template.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.ApplyTemplateRequest.Template">
+            <summary>
+            The predefined template to apply.
+            0 = StandardWorkweek (Mon–Fri 08–17)
+            1 = SplitShift (Mon–Fri 08–12 / 14–18)
+            2 = WeekendClinic (Sat–Sun 09–13)
+            3 = MorningOnly (Mon–Sat 08–12)
+            4 = EveningOnly (Mon–Fri 17–21)
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto">
+            <summary>Medical specialty reference data.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto.Id">
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto.Code">
+            <example>CARDIO</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto.NameFr">
+            <example>Cardiologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto.NameAr">
+            <example>قلب وأوعية دموية</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto.IconUrl">
+            <example>/icons/specialties/cardio.svg</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Doctors.SpecialtyDto.DoctorCount">
+            <summary>Number of verified doctors with this specialty.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Notifications.NotificationPreferencesDto">
+            <summary>Persisted per-user notification preferences.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto">
+            <summary>Full specialty record visible to admin (includes inactive and audit fields).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto.Code">
+            <example>CARDIO</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto.NameFr">
+            <example>Cardiologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto.NameAr">
+            <example>أمراض القلب</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto.IconUrl">
+            <example>/icons/specialties/cardiology.svg</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto.DisplayOrder">
+            <summary>Position in UI dropdowns (ascending).</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.SpecialtyAdminDto.DoctorCount">
+            <summary>Number of doctors registered under this specialty.</summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.CreateSpecialtyRequest.Code">
+            <summary>
+            Unique uppercase slug. Normalised to uppercase automatically.
+            Allowed characters: A–Z, 0–9, underscore.
+            </summary>
+            <example>PNEUMO</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.CreateSpecialtyRequest.NameFr">
+            <example>Pneumologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.CreateSpecialtyRequest.NameAr">
+            <example>أمراض الصدر والجهاز التنفسي</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.CreateSpecialtyRequest.IconUrl">
+            <example>/icons/specialties/pulmonology.svg</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.CreateSpecialtyRequest.DisplayOrder">
+            <summary>Display order in dropdowns. Lower = earlier. Default: 99.</summary>
+            <example>11</example>
+        </member>
+        <member name="T:DoctorConnect.Application.DTOs.Specialties.UpdateSpecialtyRequest">
+            <summary>
+            Fields that can be changed after creation.
+            All nullable — only non-null values are applied (PATCH semantics).
+            Note: <c>Code</c> is immutable after creation.
+            </summary>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.UpdateSpecialtyRequest.NameFr">
+            <example>Pneumologie &amp; Allergologie</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.UpdateSpecialtyRequest.NameAr">
+            <example>أمراض الصدر والحساسية</example>
+        </member>
+        <member name="P:DoctorConnect.Application.DTOs.Specialties.UpdateSpecialtyRequest.IconUrl">
+            <example>/icons/specialties/pulmonology-v2.svg</example>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAdminService.CreateDoctorAsync(DoctorConnect.Application.DTOs.Admin.AdminCreateDoctorRequest,System.Threading.CancellationToken)">
+            <summary>Admin creates a full doctor account (User + Doctor profile). Doctor starts unverified.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAdminService.GetPendingDoctorsAsync(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>Returns all doctors that have not yet been verified or rejected.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAdminService.VerifyDoctorAsync(System.Guid,DoctorConnect.Application.DTOs.Admin.VerifyDoctorRequest,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Approves or rejects a doctor account.
+            Approval: sets IsVerified = true, IsAvailable = true.
+            Rejection: sets IsActive = false on the linked User account.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAppointmentService.GetDoctorAppointmentsAsync(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+            <summary>
+            Paginated appointment list for the authenticated doctor (looked up by their User ID).
+            Mirror of <see cref="M:DoctorConnect.Application.Interfaces.IAppointmentService.GetPatientAppointmentsAsync(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)"/> for the Doctor role.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAppointmentService.GetByDoctorEntityIdAsync(System.Guid,DoctorConnect.Application.DTOs.Appointments.GetAppointmentsQuery,System.Threading.CancellationToken)">
+            <summary>Get paginated appointments by Doctor entity ID (not UserId).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.RegisterDoctorAsync(DoctorConnect.Application.DTOs.Auth.RegisterDoctorRequest,System.Threading.CancellationToken)">
+            <summary>Registers a new Doctor account and returns a token pair.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.RegisterPatientAsync(DoctorConnect.Application.DTOs.Auth.RegisterPatientRequest,System.Threading.CancellationToken)">
+            <summary>Registers a new Patient account and returns a token pair.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.RegisterAsync(DoctorConnect.Application.DTOs.Auth.RegisterRequest,System.Threading.CancellationToken)">
+            <summary>Kept for backward-compatibility. Prefer RegisterDoctorAsync / RegisterPatientAsync.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.LoginAsync(DoctorConnect.Application.DTOs.Auth.LoginRequest,System.Threading.CancellationToken)">
+            <summary>Authenticates with email + password and returns a token pair.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.RefreshTokenAsync(DoctorConnect.Application.DTOs.Auth.RefreshTokenRequest,System.Threading.CancellationToken)">
+            <summary>Issues a new token pair using a valid refresh token (rotates the refresh token).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.ForgotPasswordAsync(DoctorConnect.Application.DTOs.Auth.ForgotPasswordRequest,System.Threading.CancellationToken)">
+            <summary>Sends a 6-digit OTP via SMS to the registered phone number.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.ResetPasswordAsync(DoctorConnect.Application.DTOs.Auth.ResetPasswordRequest,System.Threading.CancellationToken)">
+            <summary>Verifies the OTP and sets a new password; invalidates all existing sessions.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.RevokeTokenAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Revokes the user's refresh token (logout). The access token expires naturally.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.SendPhoneVerificationAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Sends a 6-digit OTP via SMS to the authenticated user's phone to verify their account.
+            Enforces a 60-second cooldown between requests.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.VerifyPhoneAsync(System.Guid,DoctorConnect.Application.DTOs.Auth.VerifyPhoneRequest,System.Threading.CancellationToken)">
+            <summary>
+            Verifies the OTP and marks the user's account as verified (<c>IsEmailVerified = true</c>).
+            Returns a fresh token pair so the client immediately gets an updated JWT.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IAuthService.ChangePasswordAsync(System.Guid,DoctorConnect.Application.DTOs.Auth.ChangePasswordRequest,System.Threading.CancellationToken)">
+            <summary>Verifies the current password and sets a new one; invalidates all sessions.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Returns the full public profile + today's available slots.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.UpdateProfileAsync(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.UpdateDoctorRequest,System.Threading.CancellationToken)">
+            <summary>
+            Updates the doctor's own profile. Only non-null fields in the request are applied.
+            Throws <see cref="T:DoctorConnect.Domain.Exceptions.UnauthorizedException"/> when <paramref name="requestingUserId"/>
+            does not own the target doctor profile.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetStatisticsAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns aggregate appointment and revenue statistics for the doctor.
+            Only accessible by the doctor who owns the profile.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.AddBlockedTimeAsync(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.BlockedTimeRequest,System.Threading.CancellationToken)">
+            <summary>
+            Blocks a date/time range (vacation, emergency, etc.).
+            Slots within the range will appear as unavailable to patients.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetBlockedTimesAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Returns all blocked times for the doctor, newest first.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.DeleteBlockedTimeAsync(System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Removes a blocked time record.
+            Throws <see cref="T:DoctorConnect.Domain.Exceptions.NotFoundException"/> if not found.
+            Throws <see cref="T:DoctorConnect.Domain.Exceptions.UnauthorizedException"/> if the requesting user does not own the profile.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetScheduleAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the doctor's full weekly schedule (public — no auth required).
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.SetScheduleAsync(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.SetScheduleRequest,System.Threading.CancellationToken)">
+            <summary>
+            Atomically replaces the doctor's entire weekly schedule.
+            All existing slots are soft-deleted and the new list is inserted.
+            Ownership check: <paramref name="requestingUserId"/> must own the profile.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.AddSlotAsync(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest,System.Threading.CancellationToken)">
+            <summary>Adds one availability window. Rejects overlaps (422).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.UpdateSlotAsync(System.Guid,System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.ScheduleSlotRequest,System.Threading.CancellationToken)">
+            <summary>Updates one availability window. Rejects overlaps (422).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.DeleteSlotAsync(System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Soft-deletes one availability window.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.ToggleSlotAsync(System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Toggles <c>IsActive</c> on a slot (enable/disable without deleting).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetAvailableSlotsAsync(System.Guid,System.DateOnly,System.Threading.CancellationToken)">
+            <summary>
+            Returns all available (free) time slots for a doctor on a specific date.
+            Accounts for existing appointments and blocked-time ranges.
+            Public — no auth required.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetAvailableSlotsRangeAsync(System.Guid,System.DateOnly,System.DateOnly,System.Threading.CancellationToken)">
+            <summary>
+            Returns available slots for each day in [from, to] (capped at 30 days).
+            Keys are ISO 8601 date strings ("yyyy-MM-dd"). Public — no auth required.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.GetMyProfileAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the authenticated doctor's own full profile.
+            Throws <see cref="T:DoctorConnect.Domain.Exceptions.NotFoundException"/> when no doctor
+            profile is linked to <paramref name="userId"/>.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.DeleteDoctorAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Soft-deletes the doctor profile and deactivates their user account (Admin only).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IDoctorService.ApplyTemplateAsync(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.ApplyTemplateRequest,System.Threading.CancellationToken)">
+            <summary>
+            Replaces the doctor's weekly schedule with a predefined template.
+            Identical to <see cref="M:DoctorConnect.Application.Interfaces.IDoctorService.SetScheduleAsync(System.Guid,System.Guid,DoctorConnect.Application.DTOs.Doctors.SetScheduleRequest,System.Threading.CancellationToken)"/> but the slots are computed from the template.
+            Ownership check: <paramref name="requestingUserId"/> must own the profile.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IJwtService.GenerateAccessToken(DoctorConnect.Domain.Entities.User)">
+            <summary>Generates a signed JWT access token for the given user.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IJwtService.GenerateRefreshToken">
+            <summary>Generates a cryptographically random, opaque refresh token.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IJwtService.GetPrincipalFromExpiredToken(System.String)">
+            <summary>
+            Validates a (potentially expired) access token and returns its claims principal.
+            Returns null if the token is structurally invalid or signed with the wrong key.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IJwtService.GetAccessTokenExpiry">
+            <summary>Returns the absolute UTC expiry time for a freshly issued access token.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IJwtService.GetRefreshTokenExpiryDays">
+            <summary>Returns configured refresh token lifetime in days (sliding window).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IJwtService.GetAbsoluteSessionExpiryDays">
+            <summary>Returns the hard ceiling on session lifetime in days (absolute, from first login).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationService.SendAsync(DoctorConnect.Application.DTOs.Notifications.SendNotificationRequest,System.Threading.CancellationToken)">
+            <summary>Admin-initiated manual notification send (message pre-built by caller).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationService.DispatchAsync(System.Guid,DoctorConnect.Domain.Enums.NotificationType,DoctorConnect.Domain.Enums.NotificationChannel,System.Collections.Generic.Dictionary{System.String,System.String},System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            System-initiated dispatch: builds message from template and delivers via the specified channel.
+            Used by background schedulers and appointment-event hooks.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationService.RetryFailedAsync(System.Threading.CancellationToken)">
+            <summary>Called by FailedNotificationRetryService every 30 minutes.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationService.NotifyDoctorRegisteredAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Notifies all admin/staff users when a new doctor account is pending verification.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationTemplateService.BuildSmsMessage(DoctorConnect.Domain.Enums.NotificationType,DoctorConnect.Domain.Enums.Language,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Builds a plain-text SMS message for the given notification type and language.
+            Tokens: {DoctorName}, {Date}, {Time}, {Reason}
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationTemplateService.BuildEmailHtml(DoctorConnect.Domain.Enums.NotificationType,DoctorConnect.Domain.Enums.Language,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Builds an HTML email body for the given notification type and language.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.INotificationTemplateService.BuildEmailSubject(DoctorConnect.Domain.Enums.NotificationType,DoctorConnect.Domain.Enums.Language)">
+            <summary>Returns a localised email subject line.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Interfaces.IPasswordHasher">
+            <summary>
+            Abstracts password hashing so the Application layer stays independent
+            of the concrete bcrypt implementation in Infrastructure.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IPasswordHasher.Hash(System.String)">
+            <summary>Hashes a plain-text password. Uses bcrypt with cost factor 12.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IPasswordHasher.Verify(System.String,System.String)">
+            <summary>Constant-time comparison of a plain-text password against a stored hash.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Interfaces.ISignalRNotifier">
+            <summary>
+            Thin abstraction over SignalR so the Application layer has no direct
+            dependency on Microsoft.AspNetCore.SignalR.
+            Implemented in the API layer by <c>HubContextSignalRNotifier</c>.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Interfaces.SmsResult">
+            <summary>Result of an SMS send attempt.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.SmsResult.#ctor(System.Boolean,System.String,System.String)">
+            <summary>Result of an SMS send attempt.</summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Interfaces.ISmsService">
+            <summary>
+            Sends outbound SMS messages. Implemented by TwilioSmsService in Infrastructure.
+            In tests, replace with a no-op stub.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.ISmsService.SendAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Single attempt. Never throws — failures are returned as SmsResult(false, ...).</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.ISmsService.SendWithRetryAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>Retries up to maxAttempts with exponential back-off. Never throws.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.ISpecialtyService.GetAllAsync(System.Boolean,System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Paginated list for admin panel. Pass <paramref name="includeInactive"/> = true
+            to see deactivated specialties.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.ISpecialtyService.ToggleActiveAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Toggles <c>IsActive</c>. Deactivated specialties are hidden from public search.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.ISpecialtyService.DeleteAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Soft-deletes the specialty.
+            Throws <see cref="T:DoctorConnect.Domain.Exceptions.BusinessRuleException"/> when active doctors
+            are still registered under the specialty.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Interfaces.IStorageService">
+            <summary>
+            Abstraction for binary file storage.
+            Swap implementations for local disk, Azure Blob, S3, etc.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IStorageService.SaveAsync(System.IO.Stream,System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Persists a stream to the given sub-folder and returns the public URL
+            (e.g. <c>/uploads/avatars/2026/04/3fa85f64.jpg</c>).
+            The caller is responsible for resetting <paramref name="stream"/> to position 0 before calling.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IStorageService.DeleteAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a previously stored file identified by its public URL.
+            Silently ignores non-existent files to make delete idempotent.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IUploadService.UploadAvatarAsync(System.Guid,DoctorConnect.Application.DTOs.Common.FileUploadRequest,System.Threading.CancellationToken)">
+            <summary>
+            Validates, stores, and links a profile picture to <paramref name="userId"/>.
+            Atomically replaces any previously stored avatar (old file is deleted from storage).
+            </summary>
+            <exception cref="T:DoctorConnect.Domain.Exceptions.ValidationException">
+              File format, size, or magic bytes are invalid.
+            </exception>
+            <exception cref="T:DoctorConnect.Domain.Exceptions.NotFoundException">
+              No user with <paramref name="userId"/> exists.
+            </exception>
+        </member>
+        <member name="M:DoctorConnect.Application.Interfaces.IUploadService.DeleteAvatarAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Removes the user's current avatar from storage and clears <c>ProfilePictureUrl</c>.
+            No-op when the user has no avatar.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Mapping.DoctorMappings">
+            <summary>
+            Static mapping helpers: Domain entities → Application DTOs.
+            No third-party mapping library required — all mappings are explicit.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Mapping.DoctorMappings.HaversineKm(System.Nullable{System.Double},System.Nullable{System.Double},System.Nullable{System.Double},System.Nullable{System.Double})">
+            <summary>
+            Haversine great-circle distance in km, rounded to one decimal.
+            Returns null when any coordinate is missing.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Services.AuthService">
+            <summary>
+            Orchestrates authentication flows: register, login, token refresh,
+            SMS-based password reset, and logout.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Services.AuthService.SendWelcomeSmsAsync(System.String,System.String)">
+            <summary>Fire-and-forget SMS — never blocks registration on SMS failure.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Services.AuthService.GenerateOtp">
+            <summary>Generates a cryptographically random 6-digit OTP.</summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Services.DoctorService.AssertOwnershipAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Verifies that the requesting user owns the given doctor profile.
+            Throws <see cref="T:DoctorConnect.Domain.Exceptions.UnauthorizedException"/> if not.
+            </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Services.DoctorService.ComputeTodaySlotsAsync(System.Guid,System.Collections.Generic.IReadOnlyList{DoctorConnect.Application.DTOs.Doctors.DoctorAvailabilityDto},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Generates time slots for today from the doctor's weekly schedule,
+            marking each slot as available or not based on existing appointments
+            and any active blocked-time ranges.
+            </summary>
+        </member>
+        <member name="T:DoctorConnect.Application.Services.UploadService">
+             <summary>
+             Handles avatar image validation, storage, and database linking.
+            
+             Validation pipeline (defense-in-depth):
+               1. Size limit   — rejects files exceeding <see cref="F:DoctorConnect.Application.Services.UploadService.MaxFileSizeBytes"/> before reading the body.
+               2. Magic bytes  — reads the first 12 bytes to confirm the declared MIME type.
+               3. Extension    — derived from magic bytes, not from the client-supplied name.
+             </summary>
+        </member>
+        <member name="M:DoctorConnect.Application.Services.UploadService.DetectImageTypeAsync(System.IO.Stream,System.Threading.CancellationToken)">
+            <summary>
+            Reads the first 12 bytes from <paramref name="stream"/> (position is NOT reset).
+            Returns the detected MIME type and file extension, or an invalid result.
+            </summary>
+        </member>
+    </members>
+</doc>

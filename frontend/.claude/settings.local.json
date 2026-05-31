@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem *)",
+      "PowerShell(\\(Get-Content \"D:\\\\DoctorConnect\\\\frontend\\\\src\\\\app\\\\features\\\\landing\\\\landing.component.ts\" | Measure-Object -Line\\).Lines)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}

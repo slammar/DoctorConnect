@@ -1,0 +1,6 @@
+{
+  "DoctorConnect.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\DoctorConnect\\src\\DoctorConnect.API",
+  "DoctorConnect.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\DoctorConnect\\src\\DoctorConnect.Application",
+  "DoctorConnect.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\DoctorConnect\\src\\DoctorConnect.Domain",
+  "DoctorConnect.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure"
+}

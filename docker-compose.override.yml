@@ -1,0 +1,20 @@
+# ── Development overrides for docker-compose.yml ─────────────────────────────
+# Applied automatically when running `docker compose up` locally.
+# NOT committed with secrets — copy .env.example to .env and fill values.
+
+services:
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Detailed EF Core query logging in development
+      Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command: Information
+    # Mount the published output so `dotnet watch` can hot-reload without rebuild
+    # Uncomment if running the API locally instead of in Docker:
+    # volumes:
+    #   - ./src:/app/src:ro
+
+  ui:
+    # In development, use `ng serve` locally (port 4200) instead of the nginx container.
+    # Comment out the `ui` service and run: cd frontend && npm start
+    profiles:
+      - prod-local   # UI docker container only starts with: docker compose --profile prod-local up

@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      Disable NuGet package vulnerability auditing for all projects.
+      The audit requires network access to api.nuget.org/v3/vulnerabilities.
+      Use Dependabot or a dedicated CI security-scan step instead.
+    -->
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>

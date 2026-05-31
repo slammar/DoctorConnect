@@ -1,0 +1,217 @@
+2026-04-26 20:23:51.158 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.170 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.170 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.203 +01:00 [ERR] An exception occurred in the database while saving changes for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken) {"EventId":{"Id":10000,"Name":"Microsoft.EntityFrameworkCore.Update.SaveChangesFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Update","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-04-26 20:23:51.306 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.311 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.311 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:23:51.372 +01:00 [ERR] An exception occurred in the database while saving changes for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken) {"EventId":{"Id":10000,"Name":"Microsoft.EntityFrameworkCore.Update.SaveChangesFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Update","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-04-26 20:26:11.609 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:26:11.651 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:26:11.652 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:26:12.484 +01:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:26:13.338 +01:00 [ERR] An exception occurred in the database while saving changes for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken) {"EventId":{"Id":10000,"Name":"Microsoft.EntityFrameworkCore.Update.SaveChangesFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Update","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-04-26 20:27:40.958 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:27:40.990 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:27:40.992 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:27:41.658 +01:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:27:42.329 +01:00 [ERR] An exception occurred in the database while saving changes for context type 'DoctorConnect.Infrastructure.Data.ApplicationDbContext'.
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken) {"EventId":{"Id":10000,"Name":"Microsoft.EntityFrameworkCore.Update.SaveChangesFailed"},"SourceContext":"Microsoft.EntityFrameworkCore.Update","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: An item with the same key has already been added. Key: 00000000-0000-0000-0000-000000000001
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-04-26 20:32:19.396 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:19.430 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:19.431 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:20.295 +01:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:22.010 +01:00 [WRN] Failed to determine the https port for redirect. {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNL3PA4OPO3M","RequestPath":"/api/v1/appointments/my","CorrelationId":"c36313ec5bd244da","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:24.701 +01:00 [WRN] HTTP GET /api/v1/appointments/my → 200 in 2689ms | IP: unknown | UA: - | Size: -B | CorrelationId: c36313ec5bd244da {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL3PA4OPO3M","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:24.708 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/my — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: c36313ec5bd244da] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL3PA4OPO3M","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-26 20:32:25.518 +01:00 [INF] HTTP GET /api/v1/notifications/unread-count → 200 in 2ms | IP: unknown | UA: - | Size: -B | CorrelationId: 8e2b733033b24b87 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL3PA4OPO3N","RequestPath":"/api/v1/notifications/unread-count","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:25.518 +01:00 [ERR] HTTP 500 — GET /api/v1/notifications/unread-count — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 8e2b733033b24b87] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL3PA4OPO3N","RequestPath":"/api/v1/notifications/unread-count","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-26 20:32:25.553 +01:00 [INF] HTTP POST /api/v1/appointments → 200 in 10ms | IP: unknown | UA: - | Size: -B | CorrelationId: ea88e4efe3d74f71 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL3PA4OPO3O","RequestPath":"/api/v1/appointments","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:25.553 +01:00 [ERR] HTTP 500 — POST /api/v1/appointments — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: ea88e4efe3d74f71] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL3PA4OPO3O","RequestPath":"/api/v1/appointments","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-26 20:32:25.565 +01:00 [INF] HTTP GET /api/v1/notifications → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: 985f82f99d5b4dd1 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL3PA4OPO3P","RequestPath":"/api/v1/notifications","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:25.565 +01:00 [ERR] HTTP 500 — GET /api/v1/notifications — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: 985f82f99d5b4dd1] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL3PA4OPO3P","RequestPath":"/api/v1/notifications","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-26 20:32:25.593 +01:00 [INF] HTTP GET /api/v1/doctors → 200 in 9ms | IP: unknown | UA: - | Size: -B | CorrelationId: d3c87b0482614672 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL3PA4OPO3Q","RequestPath":"/api/v1/doctors","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:25.593 +01:00 [ERR] HTTP 500 — GET /api/v1/doctors — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: d3c87b0482614672] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL3PA4OPO3Q","RequestPath":"/api/v1/doctors","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.<>c__DisplayClass11_0.<<InvokeAwaited>g__ExecuteResponseAsync|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.OutputCaching.WorkDispatcher`2.ScheduleAsync(TKey key, Func`2 valueFactory)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40
+2026-04-26 20:32:25.617 +01:00 [INF] HTTP GET /api/v1/appointments/my → 200 in 0ms | IP: unknown | UA: - | Size: -B | CorrelationId: c4d06d21a1c14a09 {"SourceContext":"DoctorConnect.API.Middleware.RequestLoggingMiddleware","RequestId":"0HNL3PA4OPO3R","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-26 20:32:25.619 +01:00 [ERR] HTTP 500 — GET /api/v1/appointments/my — INTERNAL_ERROR: An unexpected error occurred. [User: anonymous] [CorrelationId: c4d06d21a1c14a09] {"SourceContext":"DoctorConnect.API.Middleware.ExceptionMiddleware","RequestId":"0HNL3PA4OPO3R","RequestPath":"/api/v1/appointments/my","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+System.ArgumentException: IDX10703: Cannot create a 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey', key length is zero.
+   at Microsoft.IdentityModel.Tokens.SymmetricSecurityKey..ctor(Byte[] key)
+   at DoctorConnect.API.Extensions.ServiceCollectionExtensions.<>c__DisplayClass2_0.<AddJwtAuthentication>b__1(JwtBearerOptions options) in D:\DoctorConnect\src\DoctorConnect.API\Extensions\ServiceCollectionExtensions.cs:line 107
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+--- End of stack trace from previous location ---
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandler`1.InitializeAsync(AuthenticationScheme scheme, HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationHandlerProvider.GetHandlerAsync(HttpContext context, String authenticationScheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationService.AuthenticateAsync(HttpContext context, String scheme)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.OutputCaching.OutputCacheMiddleware.InvokeAwaited(HttpContext httpContext, IReadOnlyList`1 policies)
+   at DoctorConnect.API.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\RequestLoggingMiddleware.cs:line 39
+   at DoctorConnect.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in D:\DoctorConnect\src\DoctorConnect.API\Middleware\ExceptionMiddleware.cs:line 40

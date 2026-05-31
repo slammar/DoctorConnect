@@ -1,0 +1,280 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\DoctorConnect\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__mssqllocaldb/DoctorConnectDb/True/SqlTable/dbo.Users.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\DoctorConnect.Application\\DoctorConnect.Application.csproj|d:\\doctorconnect\\src\\doctorconnect.application\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\DoctorConnect.Application\\DoctorConnect.Application.csproj|solutionrelative:src\\doctorconnect.application\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|d:\\doctorconnect\\src\\doctorconnect.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|solutionrelative:src\\doctorconnect.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\DoctorConnect.Application\\DoctorConnect.Application.csproj|d:\\doctorconnect\\src\\doctorconnect.application\\services\\doctorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\DoctorConnect.Application\\DoctorConnect.Application.csproj|solutionrelative:src\\doctorconnect.application\\services\\doctorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|d:\\doctorconnect\\src\\doctorconnect.api\\controllers\\doctorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|solutionrelative:src\\doctorconnect.api\\controllers\\doctorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|d:\\doctorconnect\\src\\doctorconnect.infrastructure\\data\\configurations\\appointmentconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|solutionrelative:src\\doctorconnect.infrastructure\\data\\configurations\\appointmentconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|d:\\doctorconnect\\src\\doctorconnect.infrastructure\\data\\configurations\\doctorconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|solutionrelative:src\\doctorconnect.infrastructure\\data\\configurations\\doctorconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|d:\\doctorconnect\\src\\doctorconnect.infrastructure\\data\\configurations\\doctoravailabilityconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|solutionrelative:src\\doctorconnect.infrastructure\\data\\configurations\\doctoravailabilityconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|d:\\doctorconnect\\src\\doctorconnect.infrastructure\\repositories\\appointmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|solutionrelative:src\\doctorconnect.infrastructure\\repositories\\appointmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-123456789012}|src\\DoctorConnect.Domain\\DoctorConnect.Domain.csproj|d:\\doctorconnect\\src\\doctorconnect.domain\\entities\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-123456789012}|src\\DoctorConnect.Domain\\DoctorConnect.Domain.csproj|solutionrelative:src\\doctorconnect.domain\\entities\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|d:\\doctorconnect\\src\\doctorconnect.api\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|solutionrelative:src\\doctorconnect.api\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|d:\\doctorconnect\\src\\doctorconnect.api\\extensions\\middlewareextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|solutionrelative:src\\doctorconnect.api\\extensions\\middlewareextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|d:\\doctorconnect\\src\\doctorconnect.api\\controllers\\adminreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|solutionrelative:src\\doctorconnect.api\\controllers\\adminreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|d:\\doctorconnect\\src\\doctorconnect.api\\backgroundservices\\failednotificationretryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|src\\DoctorConnect.API\\DoctorConnect.API.csproj|solutionrelative:src\\doctorconnect.api\\backgroundservices\\failednotificationretryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|d:\\doctorconnect\\src\\doctorconnect.infrastructure\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\DoctorConnect.Infrastructure\\DoctorConnect.Infrastructure.csproj|solutionrelative:src\\doctorconnect.infrastructure\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 856,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "dbo.Users.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__mssqllocaldb/DoctorConnectDb/True/SqlTable/dbo.Users.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__mssqllocaldb/DoctorConnectDb/True/SqlTable/dbo.Users.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-12T15:25:55.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Application\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Application\\Services\\AuthService.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Application\\Services\\AuthService.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Application\\Services\\AuthService.cs",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAQwEcBAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T08:49:46.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DoctorService.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Application\\Services\\DoctorService.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Application\\Services\\DoctorService.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Application\\Services\\DoctorService.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Application\\Services\\DoctorService.cs",
+              "ViewState": "AgIAAJwBAAAAAAAAAAAowKcBAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T17:04:26.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AppointmentConfiguration.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\Configurations\\AppointmentConfiguration.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Infrastructure\\Data\\Configurations\\AppointmentConfiguration.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\Configurations\\AppointmentConfiguration.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Infrastructure\\Data\\Configurations\\AppointmentConfiguration.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T12:39:08.521Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DoctorsController.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Controllers\\DoctorsController.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.API\\Controllers\\DoctorsController.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Controllers\\DoctorsController.cs",
+              "RelativeToolTip": "src\\DoctorConnect.API\\Controllers\\DoctorsController.cs",
+              "ViewState": "AgIAAA0CAAAAAAAAAAAAABgCAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T10:47:11.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.API\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "src\\DoctorConnect.API\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAtwG4AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T10:45:00.215Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DoctorConfiguration.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorConfiguration.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorConfiguration.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorConfiguration.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorConfiguration.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T12:39:23.072Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DoctorAvailabilityConfiguration.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorAvailabilityConfiguration.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorAvailabilityConfiguration.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorAvailabilityConfiguration.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Infrastructure\\Data\\Configurations\\DoctorAvailabilityConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T12:39:13.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AppointmentRepository.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Repositories\\AppointmentRepository.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Infrastructure\\Repositories\\AppointmentRepository.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Repositories\\AppointmentRepository.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Infrastructure\\Repositories\\AppointmentRepository.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T12:36:04.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Appointment.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Domain\\Entities\\Appointment.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Domain\\Entities\\Appointment.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Domain\\Entities\\Appointment.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Domain\\Entities\\Appointment.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-09T12:35:50.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ServiceCollectionExtensions.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Extensions\\ServiceCollectionExtensions.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.API\\Extensions\\ServiceCollectionExtensions.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Extensions\\ServiceCollectionExtensions.cs",
+              "RelativeToolTip": "src\\DoctorConnect.API\\Extensions\\ServiceCollectionExtensions.cs",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAmwH4AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T10:54:22.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MiddlewareExtensions.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Extensions\\MiddlewareExtensions.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.API\\Extensions\\MiddlewareExtensions.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Extensions\\MiddlewareExtensions.cs",
+              "RelativeToolTip": "src\\DoctorConnect.API\\Extensions\\MiddlewareExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T10:52:53.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AdminReportsController.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Controllers\\AdminReportsController.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.API\\Controllers\\AdminReportsController.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.API\\Controllers\\AdminReportsController.cs",
+              "RelativeToolTip": "src\\DoctorConnect.API\\Controllers\\AdminReportsController.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T10:39:36.278Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FailedNotificationRetryService.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.API\\BackgroundServices\\FailedNotificationRetryService.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.API\\BackgroundServices\\FailedNotificationRetryService.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.API\\BackgroundServices\\FailedNotificationRetryService.cs",
+              "RelativeToolTip": "src\\DoctorConnect.API\\BackgroundServices\\FailedNotificationRetryService.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T10:36:52.587Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "src\\DoctorConnect.Infrastructure\\Data\\DbSeeder.cs",
+              "ToolTip": "D:\\DoctorConnect\\src\\DoctorConnect.Infrastructure\\Data\\DbSeeder.cs",
+              "RelativeToolTip": "src\\DoctorConnect.Infrastructure\\Data\\DbSeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T07:37:22.949Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 856,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 856,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "DoctorConnect",
+  "short_name": "DoctorConnect",
+  "description": "Plateforme de prise de rendez-vous médicaux en Tunisie",
+  "lang": "fr",
+  "theme_color": "#0F766E",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "categories": ["medical", "health"],
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" }
+  ],
+  "shortcuts": [
+    { "name": "Nouveau rendez-vous", "url": "/appointments/new" },
+    { "name": "Mes rendez-vous",     "url": "/patient/appointments" }
+  ]
+}

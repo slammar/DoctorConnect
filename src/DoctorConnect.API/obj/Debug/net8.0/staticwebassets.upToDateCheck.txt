@@ -1,0 +1,10 @@
+wwwroot\uploads\avatars\2026\04\5420a516-3d11-4e80-bfec-ef480274e089.jpg
+wwwroot\uploads\avatars\2026\04\5dcb98b9-ab91-4955-b3ad-b72fc0af8613.jpg
+wwwroot\uploads\avatars\2026\04\ea283006-19ab-4e28-b2c4-95cffabb962b.jpg
+wwwroot\uploads\avatars\2026\05\05100714-97ea-478a-95b7-3aa832dfbaae.jpg
+wwwroot\uploads\avatars\2026\05\1a7797b9-8aa0-47c7-9488-c48c582ba277.jpg
+wwwroot\uploads\avatars\2026\05\c4097404-83a9-4290-b148-55d9bdfb1fe7.jpg
+wwwroot\uploads\patients\acf14dc2-9686-462b-839a-1f35416ffd8c\documents\2026\04\1f89f061-fa23-456f-bfd5-47759b28fcfb.pdf
+wwwroot\uploads\patients\acf14dc2-9686-462b-839a-1f35416ffd8c\documents\2026\04\a9054e11-4820-4928-a3c8-3350c04e1ef7.pdf
+wwwroot\uploads\patients\acf14dc2-9686-462b-839a-1f35416ffd8c\documents\2026\04\fc089aa2-32cf-45d1-8a43-a3c2d334a947.pdf
+wwwroot\uploads\patients\cb7ed3d2-c2b6-4583-9617-9a931fa12aec\documents\2026\05\61959a79-4710-4d9b-9879-b5640fbdc7b6.pdf

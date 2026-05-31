@@ -1,0 +1,3 @@
+2026-04-27 21:00:31.286 +01:00 [INF] NoShowDetectionService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.NoShowDetectionService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 21:00:31.295 +01:00 [INF] AppointmentReminderService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.AppointmentReminderService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}
+2026-04-27 21:00:31.295 +01:00 [INF] FailedNotificationRetryService started. {"SourceContext":"DoctorConnect.API.BackgroundServices.FailedNotificationRetryService","MachineName":"DESKTOP-CELPF99","EnvironmentName":"Production"}

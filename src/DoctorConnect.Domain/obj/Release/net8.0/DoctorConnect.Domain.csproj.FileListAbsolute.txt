@@ -1,0 +1,11 @@
+D:\DoctorConnect\src\DoctorConnect.Domain\bin\Release\net8.0\DoctorConnect.Domain.deps.json
+D:\DoctorConnect\src\DoctorConnect.Domain\bin\Release\net8.0\DoctorConnect.Domain.dll
+D:\DoctorConnect\src\DoctorConnect.Domain\bin\Release\net8.0\DoctorConnect.Domain.pdb
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\DoctorConnect.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\DoctorConnect.Domain.AssemblyInfoInputs.cache
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\DoctorConnect.Domain.AssemblyInfo.cs
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\DoctorConnect.Domain.csproj.CoreCompileInputs.cache
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\DoctorConnect.Domain.dll
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\refint\DoctorConnect.Domain.dll
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\DoctorConnect.Domain.pdb
+D:\DoctorConnect\src\DoctorConnect.Domain\obj\Release\net8.0\ref\DoctorConnect.Domain.dll
